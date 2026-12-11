@@ -4,7 +4,7 @@ icon: fas fa-info-circle
 order: 5
 ---
 
-I'm **Aminata Mariétou GUEYE**, a Data & AI Solution Architect and Microsoft Certified Trainer (MCT) with 10+ years of experience designing data and AI platforms on Azure.
+I'm **Aminata Marietou GUEYE**, a Data & AI Solution Architect and Microsoft Certified Trainer (MCT) with 10+ years of experience designing data and AI platforms on Azure.
 
 This site is where I share **production lessons**: what worked in real projects, what didn't, and why. Every article aims for architecture trade-offs, costs, pitfalls and **code you can run**, with sources on [GitHub](https://github.com/mariposamg).
 
