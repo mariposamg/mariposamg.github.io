@@ -26,7 +26,7 @@
 <text x="970" y="404" font-family="'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="18" fill="#1b1f3b" font-weight="650" text-anchor="start" letter-spacing="0">Release gate</text>
 <text x="970" y="428" font-family="'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13.5" fill="#5b6178" font-weight="400" text-anchor="start" letter-spacing="0">per severity</text>
 <line x1="64" y1="520" x2="1136" y2="520" stroke="#e3e6ee" stroke-width="1"/>
-<text x="64" y="562" font-family="'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="20" fill="#1b1f3b" font-weight="650" text-anchor="start" letter-spacing="0">Aminata Marietou GUEYE</text>
+<text x="64" y="562" font-family="'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="20" fill="#1b1f3b" font-weight="650" text-anchor="start" letter-spacing="0">Aminata Mariétou GUEYE</text>
 <text x="64" y="588" font-family="'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#5b6178" font-weight="400" text-anchor="start" letter-spacing="0">Data &amp; AI Architect · Microsoft Certified Trainer</text>
 <text x="1136" y="574" font-family="'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="20" fill="#0f6cbd" font-weight="650" text-anchor="end" letter-spacing="0">amgueye.dev</text>
 </svg>
