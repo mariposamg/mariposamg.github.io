@@ -117,3 +117,10 @@ html[data-mode='dark'] .mermaid {
   border-radius: 8px;
   padding: 1rem;
 }
+
+/* --- Heading "#" anchors: hide on touch screens (no hover), keep on desktop hover --- */
+@media (hover: none) {
+  h2 .anchor, h3 .anchor, h4 .anchor, h5 .anchor {
+    display: none !important;
+  }
+}
