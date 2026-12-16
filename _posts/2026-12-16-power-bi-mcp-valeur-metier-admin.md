@@ -4,7 +4,7 @@ date: 2026-12-16 04:00:00 +0100
 categories: [Data Platform, AI]
 tags: [power-bi, microsoft-fabric, mcp, semantic-model, gouvernance, agentic-ai, fabric-iq, francais]
 description: "Power BI MCP ouvre vos modèles sémantiques aux assistants IA. Usages, valeur métier, puis options et risques pour les admins avant l'activation par défaut."
-lang: fr
+lang: fr-FR
 mermaid: false
 image:
   path: /assets/img/posts/pbi-mcp-1-what-it-brings.png
