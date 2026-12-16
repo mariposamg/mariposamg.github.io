@@ -17,7 +17,7 @@ image:
 
 Les modèles sémantiques Power BI parlent désormais **MCP**, le Model Context Protocol, le protocole qu'utilisent les assistants IA pour appeler des outils externes. Concrètement, GitHub Copilot, Claude, ChatGPT ou votre propre agent peuvent lire un modèle sémantique, écrire du DAX dessus, renvoyer une réponse et, pour les auteurs de modèles, modifier le modèle lui-même.
 
-Et cela va concerner tous les tenants. Le 4 décembre 2026, Microsoft a annoncé (Message Center MC1579698) que le paramètre de tenant **Users can use the Power BI Model Context Protocol server endpoint** sera **activé par défaut** à partir de début janvier 2027 pour les tenants qui ne l'ont jamais configuré. Le déploiement doit se terminer mi-janvier, et la date limite d'action est le **15 janvier 2027**. Si un admin a déjà fait un choix, Microsoft le conserve ([MC1579698](https://mc.merill.net/message/MC1579698)).
+Et cela va concerner tous les tenants. Le 4 décembre 2026, Microsoft a annoncé (Message Center MC1579698) que le tenant setting **Users can use the Power BI Model Context Protocol server endpoint** sera **activé par défaut** à partir de début janvier 2027 pour les tenants qui ne l'ont jamais configuré. Le déploiement doit se terminer mi-janvier, et la date limite d'action est le **15 janvier 2027**. Si un admin a déjà fait un choix, Microsoft le conserve ([MC1579698](https://mc.merill.net/message/MC1579698)).
 
 Je le présente ici dans l'ordre que j'utiliserais devant un comité de direction : ce qui sort, à quoi ça sert, ce que ça apporte au métier, puis le côté admin : les options, et les risques derrière chacune.
 
@@ -27,7 +27,7 @@ Je le présente ici dans l'ordre que j'utiliserais devant un comité de directio
 
 | Serveur | Statut (16 déc. 2026) | Pour qui | Ce qu'il fait |
 |---|---|---|---|
-| **Power BI Authoring MCP, hébergé** | Preview | Auteurs de modèles, BI engineers | Créer et modifier tables, mesures, relations, groupes de calcul, rôles de sécurité, traductions, en langage naturel |
+| **Power BI Authoring MCP, hébergé** | Preview | Auteurs de modèles, BI engineers | Créer et modifier tables, mesures, relations, calculation groups, security roles, traductions, en langage naturel |
 | **Power BI Authoring MCP, local** | GA | Les mêmes, sur leur poste | Mêmes outils, plus Power BI Desktop et les fichiers PBIP/TMDL sous Git |
 | **Power BI Consumption MCP (endpoint)** | Preview | Toute personne avec la permission Build | Lire le schéma et les métadonnées de rapport, générer et exécuter du DAX |
 | **Fabric IQ MCP** | GA | Tout utilisateur qui a accès à un rapport ou un modèle | Lecture seule : trouver rapports et modèles, lire le schéma, rechercher des valeurs, exécuter du DAX |
@@ -46,7 +46,7 @@ Le serveur d'authoring transforme des heures de modélisation répétitive en un
 - *« Ajoute des descriptions à toutes les mesures, colonnes et tables, qui expliquent leur rôle et la logique du DAX en termes métier. »*
 - *« Génère une traduction française de mon modèle : tables, colonnes et mesures. »*
 - *« Analyse la convention de nommage de la table 'Sales' et applique-la à tout le modèle. »*
-- *« Refactorise les mesures 'Sales Amount 12M Avg' et 'Sales Amount 6M Avg' en groupe de calcul, et ajoute les variantes 24M et 3M. »*
+- *« Refactorise les mesures 'Sales Amount 12M Avg' et 'Sales Amount 6M Avg' en calculation group, et ajoute les variantes 24M et 3M. »*
 - *« Crée un modèle sémantique Direct Lake sur le lakehouse 'LH_CorpData'... »*
 
 Avec le serveur local et des fichiers PBIP sous Git, chaque modification de l'agent devient un diff que vous relisez avant de fusionner.
@@ -75,23 +75,23 @@ La condition derrière ces cinq points : **le modèle doit être prêt**. Sur le
 
 ## Le point de vue admin : activer ou non ?
 
-Place à la partie avec une échéance. D'abord, une précision que la plupart des annonces oublient : **le paramètre de tenant ne gouverne que les endpoints MCP Power BI hébergés.**
+Place à la partie avec une échéance. D'abord, une précision que la plupart des annonces oublient : **le tenant setting ne gouverne que les endpoints MCP Power BI hébergés.**
 
 ![L'interrupteur du 15 janvier ne gouverne qu'un chemin sur trois](/assets/img/posts/pbi-mcp-2-three-paths.png)
 _Trois chemins vers le modèle sémantique, trois contrôles différents._
 
 | Chemin | Contrôlé par |
 |---|---|
-| Endpoints hébergés (authoring et consommation) | **Le paramètre de tenant** qui change en janvier |
-| Serveur d'authoring local | L'**endpoint XMLA**. « Aucun paramètre de tenant ne vous empêche d'utiliser le serveur local » ([Learn](https://learn.microsoft.com/power-bi/developer/mcp/power-bi-authoring-mcp#considerations-and-limitations)) |
-| Fabric IQ MCP (lecture seule) | Le **consentement utilisateur Entra** pour `Item.Read.All` / `Item.Execute.All`, plus le paramètre **par modèle** « Copilot and Microsoft's MCP tools ». Le paramètre de tenant « ne l'active ni ne le désactive » ([Learn](https://learn.microsoft.com/fabric/iq/connectors/governance#tenant-settings)) |
+| Endpoints hébergés (authoring et consommation) | **Le tenant setting** qui change en janvier |
+| Serveur d'authoring local | Le **XMLA endpoint**. « Aucun tenant setting ne vous empêche d'utiliser le serveur local » ([Learn](https://learn.microsoft.com/power-bi/developer/mcp/power-bi-authoring-mcp#considerations-and-limitations)) |
+| Fabric IQ MCP (lecture seule) | Le **user consent Entra** pour `Item.Read.All` / `Item.Execute.All`, plus le paramètre **par modèle** « Copilot and Microsoft's MCP tools ». Le tenant setting « ne l'active ni ne le désactive » ([Learn](https://learn.microsoft.com/fabric/iq/connectors/governance#tenant-settings)) |
 
 Désactiver le paramètre ne retire donc pas MCP de votre tenant. Dans ce cadre, voici les trois options réalistes.
 
 | Option | Quand elle convient | Compromis |
 |---|---|---|
 | **A. Laisser le défaut s'appliquer, ou activer pour tous** | Tenant mature, modèles certifiés et documentés, RLS solide | Adoption la plus rapide. Aucune trace d'un choix délibéré si vous laissez simplement le défaut s'appliquer |
-| **B. Activer pour un groupe de sécurité** (ma recommandation par défaut) | La plupart des entreprises | Auteurs de modèles et BI engineers profitent tout de suite de l'authoring. On élargit avec les données d'usage du journal d'audit |
+| **B. Activer pour un security group** (ma recommandation par défaut) | La plupart des entreprises | Auteurs de modèles et BI engineers profitent tout de suite de l'authoring. On élargit avec les données d'usage de l'audit log |
 | **C. Désactiver** | Données réglementées, pas de marge de capacité, ou pas le temps d'analyser avant le 15 janvier | Ne bloque que les endpoints hébergés. Fabric IQ et l'authoring local gardent leurs propres contrôles |
 
 Quel que soit votre choix, **configurez le paramètre explicitement avant mi-janvier**. Un paramètre configuré est conservé ; un paramètre non configuré devient le choix de Microsoft.
@@ -104,15 +104,15 @@ _Les trois options, et les risques à examiner quel que soit votre choix._
 | Risque | Pourquoi il est réel | Réponse |
 |---|---|---|
 | **Des données sur-partagées deviennent faciles à trouver** | MCP n'ajoute pas d'accès, mais un agent qui écrit du DAX toute la journée trouve tout ce que la permission Build autorise déjà | Revoir les permissions Build, la RLS et l'OLS avant le déploiement. Désactiver « Copilot and Microsoft's MCP tools » sur les copies de dev et les modèles pas prêts ([Learn](https://learn.microsoft.com/fabric/iq/connectors/governance#control-ai-access-to-a-semantic-model)) |
-| **Les principaux de service contournent la RLS** | « Power BI n'applique pas la RLS avec une authentification par principal de service » ([Learn](https://learn.microsoft.com/power-bi/developer/mcp/remote-mcp-server-get-started#limitations-and-considerations)) | Tenir **Service principals can call Fabric public APIs** à l'écart des agents exposés aux utilisateurs. Réserver les principaux de service à la CI sur le serveur local |
-| **Les données sortent du périmètre Microsoft 365** | Les résultats partent vers le client MCP et son fournisseur de LLM. Microsoft prévient : ne supposez pas qu'un client MCP tiers hérite des étiquettes de confidentialité ou de la DLP de Microsoft 365 ([Learn](https://learn.microsoft.com/fabric/iq/connectors/governance#sensitivity-labels-and-microsoft-purview)) | Traiter la liste des clients autorisés comme une décision de traitement des données. Restreindre le consentement utilisateur Entra ou passer par le workflow de consentement admin |
+| **Les service principals contournent la RLS** | « Power BI n'applique pas la RLS avec une authentification par service principal » ([Learn](https://learn.microsoft.com/power-bi/developer/mcp/remote-mcp-server-get-started#limitations-and-considerations)) | Tenir **Service principals can call Fabric public APIs** à l'écart des agents exposés aux utilisateurs. Réserver les service principals à la CI sur le serveur local |
+| **Les données sortent du périmètre Microsoft 365** | Les résultats partent vers le client MCP et son fournisseur de LLM. Microsoft prévient : ne supposez pas qu'un client MCP tiers hérite des sensitivity labels ou de la DLP de Microsoft 365 ([Learn](https://learn.microsoft.com/fabric/iq/connectors/governance#sensitivity-labels-and-microsoft-purview)) | Traiter la liste des clients autorisés comme une décision de traitement des données. Restreindre le user consent Entra ou passer par l'admin consent workflow |
 | **Modifications non voulues du modèle** | Les agents d'authoring écrivent dans les modèles, et Microsoft avertit que les changements « peuvent être irréversibles » | Sauvegarder d'abord. Travailler en PBIP sous Git. Réserver la permission Write aux propriétaires du modèle |
-| **Pression sur la capacité** | Les requêtes des agents comptent comme charge interactive et ne se distinguent pas des requêtes de rapport ([Learn](https://learn.microsoft.com/fabric/iq/connectors/governance#manage-capacity-utilization)) | Tester limite mémoire, timeout et nombre max de lignes avec du DAX type agent. Activer la surge protection sur les capacités Fabric |
+| **Pression sur la capacité** | Les requêtes des agents comptent comme charge interactive et ne se distinguent pas des requêtes de rapport ([Learn](https://learn.microsoft.com/fabric/iq/connectors/governance#manage-capacity-utilization)) | Tester Query Memory Limit, Query Timeout et Max Result Row Count avec du DAX type agent. Activer la surge protection sur les capacités Fabric |
 | **Des réponses fausses mais assurées** | Un modèle mal décrit mène à la mauvaise mesure | Préparation du modèle et jeu d'évaluation, comme ci-dessus |
 
 ## En pratique : photographier son tenant, puis suivre l'usage
 
-Avant de changer quoi que ce soit, enregistrez l'état actuel. Ce script appelle l'API d'admin Fabric [List Tenant Settings](https://learn.microsoft.com/rest/api/fabric/admin/tenants/list-tenant-settings), retrouve les paramètres derrière les trois chemins et écrit un instantané JSON daté avec des constats. Il compare sur le titre affiché dans le portail, car Microsoft ne documente pas tous les `settingName` internes.
+Avant de changer quoi que ce soit, enregistrez l'état actuel. Ce script appelle la Fabric Admin API [List Tenant Settings](https://learn.microsoft.com/rest/api/fabric/admin/tenants/list-tenant-settings), retrouve les paramètres derrière les trois chemins et écrit un instantané JSON daté avec des constats. Il compare sur le titre affiché dans le portail, car Microsoft ne documente pas tous les `settingName` internes.
 
 ```python
 WATCHED = {
@@ -163,7 +163,7 @@ Findings:
 
 Script complet et tests : [dépôt compagnon](https://github.com/mariposamg/power-bi-mcp-governance).
 
-Après le déploiement, le serveur d'authoring hébergé écrit `ReadByPowerBIMCP` et `ModifiedByPowerBIMCP` dans le journal d'audit Fabric. Les serveurs hébergé et local apparaissent tous deux dans le workspace monitoring Fabric :
+Après le déploiement, le serveur d'authoring hébergé écrit `ReadByPowerBIMCP` et `ModifiedByPowerBIMCP` dans l'audit log Fabric. Les serveurs hébergé et local apparaissent tous deux dans le Fabric workspace monitoring :
 
 ```kusto
 SemanticModelLogs
@@ -188,21 +188,21 @@ Pour tester vous-même le chemin en lecture seule, voici la configuration GitHub
 ## Pièges
 
 - **Le nom du paramètre n'est pas stable.** La plupart des pages disent « server endpoint », la page de gouvernance Fabric IQ dit « server endpoint**s** (preview) ». Cherchez « Model Context Protocol » dans le portail d'admin.
-- **Une partie de la doc est en retard.** La page des paramètres d'intégration indique encore que les autres clients MCP « doivent être configurés avec des principaux de service ». La documentation plus récente enregistre une application Entra avec connexion déléguée pour des clients comme Claude Desktop ou ChatGPT ([Learn](https://learn.microsoft.com/power-bi/developer/mcp/remote-mcp-server-external-clients)).
+- **Une partie de la doc est en retard.** La page des paramètres d'intégration indique encore que les autres clients MCP « doivent être configurés avec des service principals ». La documentation plus récente enregistre une application Entra avec connexion déléguée pour des clients comme Claude Desktop ou ChatGPT ([Learn](https://learn.microsoft.com/power-bi/developer/mcp/remote-mcp-server-external-clients)).
 - **GitHub a son propre interrupteur.** Pour les comptes entreprise, l'option « MCP servers in Copilot » est désactivée par défaut sur GitHub.com tant qu'un administrateur ne l'active pas.
 - **N'enregistrez pas les serveurs d'authoring local et hébergé en même temps.** Les outils en double brouillent le routage et consomment des tokens.
 - **Les limites de lignes diffèrent.** Fabric IQ renvoie 250 lignes sauf demande explicite ; les outils DAX d'authoring s'arrêtent à 100 000.
-- **La région compte.** Fabric IQ MCP exige une région d'origine qui propose toutes les charges de travail Fabric, et n'est pas disponible dans les clouds souverains.
+- **La région compte.** Fabric IQ MCP exige une home region qui propose tous les workloads Fabric, et n'est pas disponible dans les sovereign clouds.
 
 ## À retenir
 
 1. **Power BI MCP fait du modèle sémantique la source de vérité de l'IA.** C'est l'argument métier : des mesures gouvernées, n'importe quel assistant, aucune intégration sur mesure.
 2. **Les équipes BI en profitent en premier** : documentation, traductions et refactoring à l'échelle du modèle.
 3. **La valeur dépend de la préparation du modèle.** Décrire, masquer, préparer pour l'IA, et évaluer avant d'ouvrir.
-4. **Configurez vous-même le paramètre de tenant avant mi-janvier.** Le limiter à un groupe de sécurité est le choix raisonnable par défaut.
-5. **Ce paramètre n'est pas un interrupteur général.** L'authoring local passe par XMLA ; Fabric IQ MCP est gouverné par le consentement Entra et l'accès IA par modèle.
-6. **Les vrais risques sont le sur-partage existant, les principaux de service et les données qui partent vers des clients tiers.** Chacun a une réponse concrète.
+4. **Configurez vous-même le tenant setting avant mi-janvier.** Le limiter à un security group est le choix raisonnable par défaut.
+5. **Ce paramètre n'est pas un interrupteur général.** L'authoring local passe par XMLA ; Fabric IQ MCP est gouverné par le user consent Entra et l'accès IA par modèle.
+6. **Les vrais risques sont le sur-partage existant, les service principals et les données qui partent vers des clients tiers.** Chacun a une réponse concrète.
 
-Si vous concevez toute la chaîne d'agents au-dessus de ces modèles, l'[architecture de référence Agentic BI sur Microsoft Fabric](/posts/agentic-bi-microsoft-fabric/) (en anglais) montre où se placent MCP, les agents de données et Copilot Studio.
+Si vous concevez toute la chaîne d'agents au-dessus de ces modèles, l'[architecture de référence Agentic BI sur Microsoft Fabric](/posts/agentic-bi-microsoft-fabric/) (en anglais) montre où se placent MCP, les data agents et Copilot Studio.
 
 *Et votre tenant, ouvert, limité ou désactivé ? Dites-le-moi sur [LinkedIn](https://www.linkedin.com/in/aminata-marietou-gueye/).*
