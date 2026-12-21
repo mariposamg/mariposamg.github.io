@@ -17,7 +17,21 @@ If you turned on **Microsoft Defender real-time protection** for your Copilot St
 
 On that day, Microsoft retires the current Defender onboarding experience for Copilot Studio. Existing blocking settings don't migrate automatically. **Any agent that isn't covered by an enabled blocking rule falls back to audit mode: Defender raises alerts, but blocks nothing** ([Microsoft Learn](https://learn.microsoft.com/defender-xdr/security-for-ai/ai-agent-real-time-protection)).
 
-This post takes it in the order I'd present it to a leadership team: the change, why it matters, what admins should decide, and the gaps to review whatever you pick.
+This post takes it in the order I'd present it to a leadership team: how it works today, the change, why it matters, what admins should decide, and the gaps to review whatever you pick.
+
+## How it works today
+
+First, a quick baseline, so everyone starts from the same place.
+
+**1. Every Copilot Studio agent has built-in protection.** Agents block user prompt injection (UPIA) and cross-domain prompt injection (XPIA) attacks at runtime, with no configuration.
+
+**2. Admins can add an external threat detection system on top.** In the Power Platform admin center (Security › Threat detection › Additional threat detection), per environment, an admin connects a provider: Microsoft Defender, a third-party product, or your own service. From then on, every time the orchestrator is about to call a tool, Copilot Studio sends the provider the context: the user's recent prompt and chat history, the outputs of previous tools, the agent and user identity, and the proposed tool with its inputs and the agent's reasoning.
+
+**3. The provider answers "allow" or "block" within one second.** If it blocks, the agent stops and tells the user the message was blocked. If it doesn't answer in time, the tool runs by default (an admin can change this with "Set error behavior"). It only applies to agents that use generative orchestration.
+
+**4. Defender was plugged in through a dedicated onboarding** in the Defender portal (Settings › Security for AI › Get started › Copilot Studio), on top of those Power Platform settings. That's the setup that retires on 23 December.
+
+Source: [Enable external threat detection and protection for Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/external-security-provider).
 
 ## The change: from an onboarding switch to real-time protection rules
 

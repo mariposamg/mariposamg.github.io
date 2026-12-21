@@ -18,7 +18,21 @@ Si vous avez activé **Microsoft Defender real-time protection** pour vos agents
 
 Ce jour-là, Microsoft retire l'expérience d'onboarding Defender actuelle pour Copilot Studio. Les réglages de blocage existants ne migrent pas automatiquement. **Tout agent qui n'est pas couvert par une règle de blocage activée passe en mode audit : Defender lève des alertes, mais ne bloque rien** ([Microsoft Learn](https://learn.microsoft.com/defender-xdr/security-for-ai/ai-agent-real-time-protection)).
 
-Je le présente comme devant un comité de direction : le changement, pourquoi il compte, ce que les admins doivent décider, et les angles morts à vérifier quel que soit le choix.
+Je le présente comme devant un comité de direction : le fonctionnement actuel, le changement, pourquoi il compte, ce que les admins doivent décider, et les angles morts à vérifier quel que soit le choix.
+
+## Comment ça fonctionne aujourd'hui
+
+D'abord, un rappel rapide, pour que tout le monde parte du même niveau.
+
+**1. Chaque agent Copilot Studio a une protection intégrée.** Les agents bloquent à l'exécution les attaques par prompt injection de l'utilisateur (UPIA) et par prompt injection indirecte (XPIA), sans aucune configuration.
+
+**2. Les admins peuvent ajouter un système de threat detection externe.** Dans le Power Platform admin center (Security › Threat detection › Additional threat detection), environnement par environnement, un admin connecte un fournisseur : Microsoft Defender, un produit tiers ou votre propre service. Dès lors, chaque fois que l'orchestrateur s'apprête à appeler un outil, Copilot Studio envoie le contexte au fournisseur : le prompt récent de l'utilisateur et l'historique de la conversation, les sorties des outils précédents, l'identité de l'agent et de l'utilisateur, et l'outil envisagé avec ses paramètres et le raisonnement de l'agent.
+
+**3. Le fournisseur répond « allow » ou « block » en moins d'une seconde.** S'il bloque, l'agent s'arrête et indique à l'utilisateur que son message est bloqué. S'il ne répond pas à temps, l'outil s'exécute par défaut (modifiable avec « Set error behavior »). Cela ne concerne que les agents en generative orchestration.
+
+**4. Defender était branché via un onboarding dédié** dans le portail Defender (Settings › Security for AI › Get started › Copilot Studio), en plus de ces réglages Power Platform. C'est ce dispositif qui est retiré le 23 décembre.
+
+Source : [Enable external threat detection and protection for Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/external-security-provider).
 
 ## Le changement : d'un onboarding à des real-time protection rules
 
