@@ -22,6 +22,8 @@ Je le présente comme devant un comité de direction : le fonctionnement actuel,
 
 ## Comment ça fonctionne aujourd'hui
 
+![Avant chaque appel d'outil, l'agent demande au fournisseur de threat detection d'autoriser ou de bloquer](/assets/img/posts/cs-def-0-how-it-works.png)
+
 D'abord, un rappel rapide, pour que tout le monde parte du même niveau.
 
 **1. Chaque agent Copilot Studio a une protection intégrée.** Les agents bloquent à l'exécution les attaques par prompt injection de l'utilisateur (UPIA) et par prompt injection indirecte (XPIA), sans aucune configuration.
@@ -35,6 +37,8 @@ D'abord, un rappel rapide, pour que tout le monde parte du même niveau.
 Source : [Enable external threat detection and protection for Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/external-security-provider).
 
 ## Le changement : d'un onboarding à des real-time protection rules
+
+![De l'onboarding aux real-time protection rules](/assets/img/posts/cs-def-4-change-paths.png)
 
 Jusqu'ici, le blocage des agents Copilot Studio passait par un onboarding dédié dans le portail Defender et, pour certains tenants, par la déclaration de Defender comme threat detection provider dans le Power Platform admin center.
 
@@ -51,6 +55,8 @@ L'onboarding automatique au niveau du tenant des agents Copilot Studio pris en c
 {: .prompt-warning }
 
 ## Pourquoi c'est important pour le métier
+
+![Quatre scénarios de menace que Defender peut bloquer avant exécution](/assets/img/posts/cs-def-5-threat-scenarios.png)
 
 **Un agent qui appelle des outils est un agent qui agit.** Les agents Copilot Studio envoient des e-mails, mettent à jour des enregistrements et appellent des API via des connecteurs, des flows et des serveurs MCP. La real-time protection est le contrôle qui arrête une action risquée *avant* qu'elle ne s'exécute.
 
@@ -77,6 +83,8 @@ Mais la couverture n'est pas la même pour tous les types d'agents :
 
 ## Côté admin : quoi faire avant mercredi
 
+![Trois étapes admin dans deux portails avant le 23 décembre](/assets/img/posts/cs-def-6-admin-steps.png)
+
 Les étapes, d'après [Microsoft Learn](https://learn.microsoft.com/defender-xdr/security-for-ai/ai-agent-real-time-protection) :
 
 1. **Désactiver l'ancien onboarding** : portail Defender › Settings › Security for AI › Get started › Copilot Studio.
@@ -98,6 +106,8 @@ Vient ensuite la vraie décision : que bloque-t-on, et pour qui ?
 Si vous laissez simplement passer le 23 décembre, rien ne trace que quelqu'un a décidé. Et quel que soit le choix, **vérifiez que la règle bloque vraiment** : la Default rule ne fait qu'auditer, et un toggle de statut non vérifié ressemble exactement à une protection.
 
 ## Les angles morts à vérifier, quel que soit le choix
+
+![Six questions à trancher avant de dire que les agents sont protégés](/assets/img/posts/cs-def-7-gaps.png)
 
 - **Des agents hors périmètre.** Seuls les agents Copilot Studio du standard harness sont couverts. Ceux construits sur les nouveaux harness ne le sont pas. Faites l'inventaire, et sachez où se trouve chacun de vos agents en production.
 - **Les appels d'outils seulement.** Pour Copilot Studio, Defender n'inspecte ni le prompt de l'utilisateur ni la réponse de l'agent. Gardez Prompt Shields, la DLP et les sensitivity labels dans le dispositif. Les blocages de Prompt Shields sont aussi enregistrés comme behaviors.
