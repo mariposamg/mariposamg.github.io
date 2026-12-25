@@ -21,7 +21,7 @@ image_fr:
 
 I reread a year of release notes for Copilot Studio and Microsoft Foundry and drew them as a metro map: two lines, one milestone per month. It isn't a full list. I kept what changes a design decision.
 
-The two lines meet twice. In March, agent evaluation became generally available (GA) on both. In October, the Microsoft Copilot harness, already in Copilot Studio, reached Foundry. This post walks through the milestones that matter most, what closed along the way, and what 2026 didn't bring.
+The two lines meet twice. In March, agent evaluation became generally available (GA) on both. In October, the Microsoft Copilot harness, already in Copilot Studio, reached Foundry. This post walks through the milestones that matter most, what closed along the way, and what 2026 didn't bring. I did the same for [Microsoft Fabric](/posts/microsoft-fabric-2026-review/).
 
 ## How it works today: two lines, one destination
 
@@ -196,7 +196,7 @@ I ran this script locally on the sample above, not against a live agent. It's a 
 
 J'ai relu un an de release notes de Copilot Studio et de Microsoft Foundry, et je les ai dessinées comme un plan de métro : deux lignes, un jalon par mois. Ce n'est pas une liste complète. J'ai gardé ce qui change une décision de conception.
 
-Les deux lignes se croisent deux fois. En mars, l'évaluation des agents passe en GA (disponibilité générale) sur les deux. En octobre, le Microsoft Copilot harness, déjà présent dans Copilot Studio, arrive dans Foundry. Cet article parcourt les jalons qui comptent le plus, ce qui a fermé en chemin, et ce que 2026 n'a pas apporté.
+Les deux lignes se croisent deux fois. En mars, l'évaluation des agents passe en GA (disponibilité générale) sur les deux. En octobre, le Microsoft Copilot harness, déjà présent dans Copilot Studio, arrive dans Foundry. Cet article parcourt les jalons qui comptent le plus, ce qui a fermé en chemin, et ce que 2026 n'a pas apporté. J'ai fait le même exercice pour [Microsoft Fabric](/posts/microsoft-fabric-2026-review/?lang=fr).
 
 ## Comment ça fonctionne aujourd'hui : deux lignes, une seule destination
 
