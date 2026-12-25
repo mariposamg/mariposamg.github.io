@@ -1,6 +1,6 @@
 ---
 title: "What Did 2026 Bring to Microsoft Fabric?"
-title_fr: "Microsoft Fabric : que nous a apporté 2026 ?"
+title_fr: "Fabric en 2026 : ce qui a vraiment changé, et ce qu'on aimerait avoir en 2027"
 date: 2026-12-25 20:00:00 +0100
 categories: [Data Platform, AI]
 tags: [microsoft-fabric, onelake, real-time-intelligence, data-agent, finops, governance, year-in-review, francais]
@@ -453,7 +453,7 @@ Quatre capacités, deux problèmes. Le POC a l'overage activé, mais pas d'owner
 
 J'ai testé ce script en local avec l'exemple ci-dessus. Il ne se connecte pas à Fabric : à vous de remplir le fichier à partir des paramètres de capacité de l'admin portal, puis d'adapter le tarif à votre région et à votre devise.
 
-## Ce qui serait vraiment bien en 2027
+## Ce qu'on aimerait avoir en 2027
 
 ![Cinq problèmes et cinq souhaits pour 2027 : l'évaluation comme release gate, un vrai rollback, des règles de data quality dans OneLake catalog, une seule règle de sécurité pour tous les moteurs, une limite d'overage en euros](/assets/img/posts/fabric-2026-9-wishes-fr.png)
 
