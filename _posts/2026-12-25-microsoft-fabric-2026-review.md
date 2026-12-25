@@ -74,7 +74,7 @@ The limits deserve as much attention:
 
 - **Five data sources at most** per agent. That is a good reason to build one agent per business domain.
 - **25 rows and 25 columns** per answer. It answers questions; it doesn't export data.
-- **English only.** Microsoft's documentation says other languages aren't supported. For a French-speaking team, that is a decision, not a detail.
+- **English is the only officially supported language.** The agent may answer in another one, but Microsoft [doesn't support non-English languages](https://learn.microsoft.com/fabric/data-science/concept-data-agent#limitations) today and recommends English for questions, instructions and example queries. For a French-speaking team, test it before you promise it.
 - **The evaluation SDK is [still in preview](https://learn.microsoft.com/fabric/data-science/evaluate-data-agent).** The agent is GA, the tool that proves it right isn't.
 
 **My default:** no data agent in production without a set of questions and validated answers. I described how in [ground truth and release gates](/posts/fabric-data-agent-evaluation-ground-truth/).
@@ -219,11 +219,9 @@ I ran this script locally on the sample above. It doesn't call Fabric: you fill 
 
 ## What would be great in 2027
 
-![Four problems and four wishes for 2027: data agents in every language, evaluation as a release gate, one security rule for every engine, an overage limit in money](/assets/img/posts/fabric-2026-9-wishes-en.png)
+![Three problems and three wishes for 2027: evaluation as a release gate, one security rule for every engine, an overage limit in money](/assets/img/posts/fabric-2026-9-wishes-en.png)
 
 This part is opinion. Each wish starts from a problem you can meet today.
-
-**Data agents that speak your users' language.** The people who would gain the most from a data agent are often the ones who don't write SQL, and many of them don't work in English. Today, a team in Paris or Dakar has to ask in English, or accept answers Microsoft doesn't support. Official support for French and other languages would open data agents to whole teams, not only to the bilingual ones.
 
 **Evaluation as a release gate.** You can promote a data agent from test to production with a deployment pipeline, but nothing in it asks whether the answers are still right. The evaluation SDK is in preview, and connecting the two is your job. A simple rule would change a lot: below 90% right answers, no deployment. A wrong number would be stopped before a manager reads it.
 
@@ -306,7 +304,7 @@ Les limites méritent autant d'attention :
 
 - **Cinq sources de données au maximum** par agent. C'est une bonne raison de construire un agent par domaine métier.
 - **25 lignes et 25 colonnes** par réponse. Il répond à des questions, il n'exporte pas de données.
-- **En anglais seulement.** La documentation de Microsoft indique que les autres langues ne sont pas prises en charge. Pour une équipe francophone, c'est une décision à prendre, pas un détail.
+- **L'anglais est la seule langue officiellement prise en charge.** L'agent peut répondre dans une autre langue, mais Microsoft [ne prend pas en charge les langues autres que l'anglais](https://learn.microsoft.com/fabric/data-science/concept-data-agent#limitations) aujourd'hui, et recommande l'anglais pour les questions, les instructions et les exemples de requêtes. Pour une équipe francophone, testez avant de promettre.
 - **Le SDK d'évaluation est [toujours en preview](https://learn.microsoft.com/fabric/data-science/evaluate-data-agent).** L'agent est en GA, l'outil qui prouve qu'il a raison ne l'est pas.
 
 **Mon choix par défaut :** pas de data agent en production sans un jeu de questions et de réponses validées. J'explique comment faire dans [ground truth et release gates](/posts/fabric-data-agent-evaluation-ground-truth/) (en anglais).
@@ -451,11 +449,9 @@ J'ai exécuté ce script en local sur l'exemple ci-dessus. Il n'appelle pas Fabr
 
 ## Ce qui serait vraiment bien en 2027
 
-![Quatre problèmes et quatre souhaits pour 2027 : des data agents dans toutes les langues, l'évaluation comme condition de livraison, une seule règle de sécurité pour tous les moteurs, une limite d'overage en argent](/assets/img/posts/fabric-2026-9-wishes-fr.png)
+![Trois problèmes et trois souhaits pour 2027 : l'évaluation comme condition de livraison, une seule règle de sécurité pour tous les moteurs, une limite d'overage en argent](/assets/img/posts/fabric-2026-9-wishes-fr.png)
 
 Cette partie est une opinion. Chaque souhait part d'un problème que vous pouvez rencontrer aujourd'hui.
-
-**Des data agents qui parlent la langue de vos utilisateurs.** Les personnes qui gagneraient le plus à utiliser un data agent sont souvent celles qui n'écrivent pas de SQL, et beaucoup ne travaillent pas en anglais. Aujourd'hui, une équipe à Paris ou à Dakar doit poser ses questions en anglais, ou accepter des réponses que Microsoft ne prend pas en charge. Un support officiel du français et d'autres langues ouvrirait les data agents à des équipes entières, pas seulement aux personnes bilingues.
 
 **L'évaluation comme condition de livraison.** Vous pouvez faire passer un data agent du test à la production avec un deployment pipeline, mais rien n'y demande si les réponses sont toujours justes. Le SDK d'évaluation est en preview, et c'est à vous de relier les deux. Une règle simple changerait beaucoup de choses : sous 90 % de bonnes réponses, pas de déploiement. Un chiffre faux serait arrêté avant qu'un manager ne le lise.
 
