@@ -99,14 +99,15 @@ One setting decides the cost. The refresh can be incremental only if the Delta c
 
 ![OneLake security: who is restricted by a role, who isn't, and the DefaultReader trap](/assets/img/posts/fabric-2026-4-security-en.png)
 
-[OneLake security](https://learn.microsoft.com/fabric/onelake/security/get-started-security) is now on by default. You define access to tables, rows and columns once, on the data, and Fabric engines apply it. Before, you often wrote the same rule in the warehouse, then in the semantic model, then somewhere else.
+[OneLake security](https://learn.microsoft.com/fabric/onelake/security/get-started-security) is now on by default. You define access to tables, rows and columns once, on the data, for the Fabric engines to apply. Before, you often wrote the same rule in the warehouse, then in the semantic model, then somewhere else.
 
-Two traps, both easy to miss:
+Three traps, all easy to miss:
 
 - **`DefaultReader` stays open.** This role gives full access to everyone who has the ReadAll permission. If you add a restricted role and leave the user in `DefaultReader`, they still see everything. Access adds up.
-- **Admins, Members and Contributors aren't restricted.** The [roles](https://learn.microsoft.com/fabric/onelake/security/data-access-control-model) only limit Viewers and people with Read permission. An analyst added as Contributor "to make things easier" sees every row.
+- **The SQL analytics endpoint doesn't follow your roles at first.** A new endpoint starts in [delegated identity mode](https://learn.microsoft.com/fabric/onelake/security/sql-analytics-endpoint-onelake-security), where only SQL permissions count. Switch it to user identity mode to apply OneLake roles, and do it outside business hours: the change cuts running queries in the workspace.
+- **Admins, Members and Contributors generally aren't restricted.** The [roles](https://learn.microsoft.com/fabric/onelake/security/data-access-control-model) only limit Viewers and people with Read permission. An analyst added as Contributor "to make things easier" usually sees every row. One documented exception: row-level rules on a SQL analytics endpoint in user identity mode apply to everyone.
 
-**My default:** test with a real Viewer account, never with your own.
+**My default:** test with a real Viewer account, never with your own, and once per engine your users have.
 
 ## August and September: from signals to decisions
 
@@ -216,10 +217,27 @@ Two problems in four lines. The proof of concept has overage on, and nobody owns
 
 I ran this script locally on the sample above. It doesn't call Fabric: you fill in the list yourself, from the capacity settings in the admin portal. Replace the rate with the one for your region and currency.
 
+## What would be great in 2027
+
+![Four problems and four wishes for 2027: data agents in every language, evaluation as a release gate, one security rule for every engine, an overage limit in money](/assets/img/posts/fabric-2026-9-wishes-en.png)
+
+This part is opinion. Each wish starts from a problem you can meet today.
+
+**Data agents that speak your users' language.** The people who would gain the most from a data agent are often the ones who don't write SQL, and many of them don't work in English. Today, a team in Paris or Dakar has to ask in English, or accept answers Microsoft doesn't support. Official support for French and other languages would open data agents to whole teams, not only to the bilingual ones.
+
+**Evaluation as a release gate.** You can promote a data agent from test to production with a deployment pipeline, but nothing in it asks whether the answers are still right. The evaluation SDK is in preview, and connecting the two is your job. A simple rule would change a lot: below 90% right answers, no deployment. A wrong number would be stopped before a manager reads it.
+
+**One security rule, for every engine, from day one.** You define a role in OneLake, then discover that a SQL analytics endpoint ignores it until someone changes its mode. It would be great to have the same rule everywhere by default, plus a "view as this user" button to check it in ten seconds. Part of the way is announced: [dynamic and multi-table row-level security](https://www.fabric-gps.com/release/dd026247-931f-f011-998a-0022480939f0) is on the roadmap as a preview for the first quarter of 2027.
+
+**An overage limit in money, with a name on it.** The threshold is set in CU hours, and finance thinks in euros or dollars. When the bill arrives, the [Chargeback app](https://learn.microsoft.com/fabric/enterprise/chargeback-app) splits usage by workspace, but I found no view that splits the overage itself. A limit in currency, an owner field and one line per workspace would turn a surprise into a budget. The script above could then retire.
+
+Apart from that row-level security item, I didn't find these on the public [Fabric roadmap](https://roadmap.fabric.microsoft.com/) in December 2026. Roadmap dates can move, so check before you plan around them.
+
 ## Pitfalls
 
 - **Reading "GA" too broadly.** Data agents are GA; their evaluation SDK isn't. Materialized lake views are GA; writing them in PySpark is still in preview.
 - **Adding a restricted role without cleaning `DefaultReader`.** The restriction does nothing.
+- **Trusting OneLake roles on a SQL analytics endpoint in delegated mode.** They don't apply there.
 - **Forgetting the change data feed.** Your incremental refresh is a full one.
 - **Scaling a capacity down without looking at overage.** The threshold is a percentage, so your headroom shrinks too.
 - **Calling every signal a business event.** If nobody acts on it, it's telemetry.
@@ -227,7 +245,7 @@ I ran this script locally on the sample above. It doesn't call Fabric: you fill 
 ## Takeaways
 
 1. **March is the date to remember:** data agents are GA. Bring your own tests, and check the language limit.
-2. **Define security once, in OneLake**, then test it as a Viewer.
+2. **Define security once, in OneLake**, check the mode of your SQL analytics endpoints, then test as a Viewer.
 3. **Migrate to Runtime 2.0 before March 2027.** Start with custom JARs and Python packages.
 4. **Publish decisions, not signals.** Three business events are enough to begin.
 5. **Give every capacity an owner in January.** It's the part no release will do for you.
@@ -313,14 +331,15 @@ Un réglage décide du coût. Le refresh ne peut être incrémental que si le De
 
 ![OneLake security : qui est limité par un rôle, qui ne l'est pas, et le piège DefaultReader](/assets/img/posts/fabric-2026-4-security-fr.png)
 
-[OneLake security](https://learn.microsoft.com/fabric/onelake/security/get-started-security) est désormais activé par défaut. Vous définissez une seule fois, sur la donnée, l'accès aux tables, aux lignes et aux colonnes, et les moteurs de Fabric l'appliquent. Avant, on écrivait souvent la même règle dans le warehouse, puis dans le modèle sémantique, puis encore ailleurs.
+[OneLake security](https://learn.microsoft.com/fabric/onelake/security/get-started-security) est désormais activé par défaut. Vous définissez une seule fois, sur la donnée, l'accès aux tables, aux lignes et aux colonnes, pour que les moteurs de Fabric l'appliquent. Avant, on écrivait souvent la même règle dans le warehouse, puis dans le modèle sémantique, puis encore ailleurs.
 
-Deux pièges, faciles à manquer :
+Trois pièges, faciles à manquer :
 
 - **`DefaultReader` reste ouvert.** Ce rôle donne un accès complet à toute personne qui a la permission ReadAll. Si vous ajoutez un rôle restreint et laissez l'utilisateur dans `DefaultReader`, il voit toujours tout. Les accès s'additionnent.
-- **Les Admins, Members et Contributors ne sont pas limités.** Les [rôles](https://learn.microsoft.com/fabric/onelake/security/data-access-control-model) ne restreignent que les Viewers et les personnes avec la permission Read. Un analyste ajouté comme Contributor « pour simplifier » voit toutes les lignes.
+- **Le SQL analytics endpoint ne suit pas vos rôles au départ.** Un nouvel endpoint démarre en [delegated identity mode](https://learn.microsoft.com/fabric/onelake/security/sql-analytics-endpoint-onelake-security), où seules les permissions SQL comptent. Passez-le en user identity mode pour appliquer les rôles OneLake, et faites-le hors des heures de travail : le changement coupe les requêtes en cours dans le workspace.
+- **Les Admins, Members et Contributors ne sont en général pas limités.** Les [rôles](https://learn.microsoft.com/fabric/onelake/security/data-access-control-model) ne restreignent que les Viewers et les personnes avec la permission Read. Un analyste ajouté comme Contributor « pour simplifier » voit le plus souvent toutes les lignes. Une exception documentée : sur un SQL analytics endpoint en user identity mode, les règles au niveau des lignes s'appliquent à tout le monde.
 
-**Mon choix par défaut :** tester avec un vrai compte Viewer, jamais avec le sien.
+**Mon choix par défaut :** tester avec un vrai compte Viewer, jamais avec le sien, et une fois par moteur que vos utilisateurs emploient.
 
 ## Août et septembre : des signaux aux décisions
 
@@ -430,10 +449,27 @@ Deux problèmes en quatre lignes. Le POC a l'overage activé, et personne n'en e
 
 J'ai exécuté ce script en local sur l'exemple ci-dessus. Il n'appelle pas Fabric : vous remplissez la liste vous-même, à partir des réglages de capacité du portail d'administration. Remplacez le tarif par celui de votre région et de votre devise.
 
+## Ce qui serait vraiment bien en 2027
+
+![Quatre problèmes et quatre souhaits pour 2027 : des data agents dans toutes les langues, l'évaluation comme condition de livraison, une seule règle de sécurité pour tous les moteurs, une limite d'overage en argent](/assets/img/posts/fabric-2026-9-wishes-fr.png)
+
+Cette partie est une opinion. Chaque souhait part d'un problème que vous pouvez rencontrer aujourd'hui.
+
+**Des data agents qui parlent la langue de vos utilisateurs.** Les personnes qui gagneraient le plus à utiliser un data agent sont souvent celles qui n'écrivent pas de SQL, et beaucoup ne travaillent pas en anglais. Aujourd'hui, une équipe à Paris ou à Dakar doit poser ses questions en anglais, ou accepter des réponses que Microsoft ne prend pas en charge. Un support officiel du français et d'autres langues ouvrirait les data agents à des équipes entières, pas seulement aux personnes bilingues.
+
+**L'évaluation comme condition de livraison.** Vous pouvez faire passer un data agent du test à la production avec un deployment pipeline, mais rien n'y demande si les réponses sont toujours justes. Le SDK d'évaluation est en preview, et c'est à vous de relier les deux. Une règle simple changerait beaucoup de choses : sous 90 % de bonnes réponses, pas de déploiement. Un chiffre faux serait arrêté avant qu'un manager ne le lise.
+
+**Une seule règle de sécurité, pour tous les moteurs, dès le premier jour.** Vous définissez un rôle dans OneLake, puis vous découvrez qu'un SQL analytics endpoint l'ignore tant que personne n'a changé son mode. Ce serait vraiment bien d'avoir la même règle partout par défaut, avec un bouton « voir comme cet utilisateur » pour la vérifier en dix secondes. Une partie du chemin est annoncée : la [sécurité dynamique et multi-table au niveau des lignes](https://www.fabric-gps.com/release/dd026247-931f-f011-998a-0022480939f0) est sur la roadmap, en preview, pour le premier trimestre 2027.
+
+**Une limite d'overage en argent, avec un nom en face.** Le seuil se règle en CU-heures, alors que la finance raisonne en euros ou en dollars. Quand la facture arrive, la [Chargeback app](https://learn.microsoft.com/fabric/enterprise/chargeback-app) répartit l'usage par workspace, mais je n'ai pas trouvé de vue qui répartit l'overage lui-même. Une limite en devise, un champ « responsable » et une ligne par workspace transformeraient une surprise en budget. Le script ci-dessus pourrait alors prendre sa retraite.
+
+En dehors de cette sécurité au niveau des lignes, je n'ai pas trouvé ces sujets sur la [roadmap publique de Fabric](https://roadmap.fabric.microsoft.com/) en décembre 2026. Les dates d'une roadmap peuvent bouger : vérifiez avant de planifier.
+
 ## Les pièges
 
 - **Lire « GA » trop largement.** Les data agents sont en GA, pas leur SDK d'évaluation. Les materialized lake views sont en GA, mais leur écriture en PySpark est encore en preview.
 - **Ajouter un rôle restreint sans nettoyer `DefaultReader`.** La restriction ne sert à rien.
+- **Compter sur les rôles OneLake dans un SQL analytics endpoint en delegated mode.** Ils ne s'y appliquent pas.
 - **Oublier le change data feed.** Votre refresh incrémental devient un refresh complet.
 - **Réduire une capacité sans regarder l'overage.** Le seuil est un pourcentage, donc votre marge diminue aussi.
 - **Appeler business event le moindre signal.** Si personne n'agit, c'est de la télémétrie.
@@ -441,7 +477,7 @@ J'ai exécuté ce script en local sur l'exemple ci-dessus. Il n'appelle pas Fabr
 ## À retenir
 
 1. **Mars est la date à retenir :** les data agents sont en GA. Apportez vos propres tests, et vérifiez la limite de langue.
-2. **Définissez la sécurité une seule fois, dans OneLake**, puis testez-la en tant que Viewer.
+2. **Définissez la sécurité une seule fois, dans OneLake**, vérifiez le mode de vos SQL analytics endpoints, puis testez en tant que Viewer.
 3. **Migrez vers Runtime 2.0 avant mars 2027.** Commencez par les JAR sur mesure et les packages Python.
 4. **Publiez des décisions, pas des signaux.** Trois business events suffisent pour démarrer.
 5. **Donnez un responsable à chaque capacité en janvier.** C'est la partie qu'aucune release ne fera pour vous.
