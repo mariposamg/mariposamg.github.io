@@ -1,0 +1,71 @@
+{% comment %}
+  FR/EN switch for a post that holds both languages on one page.
+
+  Front matter: title_fr, description_fr, image_fr (path, alt).
+  Body: {% raw %}{% include post-lang-switch.html %}{% endraw %}, then one block per language:
+    <div class="post-lang" lang="en" markdown="1"> ... </div>
+    <div class="post-lang" lang="fr" markdown="1"> ... </div>
+
+  The language comes from the URL (?lang=fr), so each version has a link to share.
+  English is the default. Without JavaScript, both versions are shown.
+{% endcomment %}
+<nav class="post-lang-switch" aria-label="Language / Langue">
+  <a href="{{ page.url | relative_url }}" hreflang="en" lang="en" data-lang="en">English</a>
+  <a href="{{ page.url | relative_url }}?lang=fr" hreflang="fr" lang="fr" data-lang="fr">Français</a>
+</nav>
+
+<style>
+  .post-lang-switch { display: inline-flex; margin-bottom: 1rem; border: 1px solid var(--btn-border-color); border-radius: 999px; overflow: hidden; }
+  article .post-lang-switch a { padding: .35rem 1.1rem; border: 0 !important; color: var(--text-color); font-size: .95rem; text-decoration: none; }
+  article .post-lang-switch a[aria-current] { background: var(--link-color); color: var(--main-bg); font-weight: 600; }
+  html[data-post-lang='en'] .post-lang[lang='fr'],
+  html[data-post-lang='fr'] .post-lang[lang='en'] { display: none; }
+</style>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var lang = new URLSearchParams(location.search).get('lang') === 'fr' ? 'fr' : 'en';
+    root.setAttribute('data-post-lang', lang);
+    root.lang = lang;
+    var nav = document.querySelector('.post-lang-switch');
+    nav.querySelector('[data-lang="' + lang + '"]').setAttribute('aria-current', 'true');
+    document.querySelector('article header').prepend(nav); /* above the title, visible without scrolling */
+
+    if (lang === 'fr') {
+      var fr = {
+        title: {{ page.title_fr | jsonify }},
+        description: {{ page.description_fr | jsonify }},
+        image: {{ page.image_fr.path | relative_url | jsonify }},
+        alt: {{ page.image_fr.alt | jsonify }}
+      };
+      var setText = function (selector, text) {
+        document.querySelectorAll(selector).forEach(function (el) { el.textContent = text; });
+      };
+      document.title = document.title.replace({{ page.title | jsonify }}, fr.title);
+      setText('article h1, #toc-bar .label, #toc-popup .header .label', fr.title);
+      setText('.post-desc', fr.description);
+      setText('article header figcaption', fr.alt);
+      document.querySelectorAll('article header .preview-img, article header .preview-img img').forEach(function (el) {
+        if (el.tagName === 'A') { el.href = fr.image; } else { el.src = fr.image; el.alt = fr.alt; }
+      });
+    }
+
+    /* "interactive" fires before the theme's deferred scripts build the table of contents. */
+    document.addEventListener('readystatechange', function () {
+      if (document.readyState !== 'interactive') { return; }
+      document.querySelectorAll('.post-lang').forEach(function (block) {
+        if (block.lang !== lang) {
+          block.querySelectorAll('h2, h3, h4').forEach(function (h) { h.setAttribute('data-toc-skip', ''); });
+          return;
+        }
+        var words = block.textContent.trim().split(/\s+/).length;
+        var time = document.querySelector('.readtime');
+        if (time) {
+          time.title = words + (lang === 'fr' ? ' mots' : ' words');
+          time.querySelector('em').textContent = Math.max(1, Math.floor(words / 180)) + ' min';
+        }
+      });
+    });
+  })();
+</script>
