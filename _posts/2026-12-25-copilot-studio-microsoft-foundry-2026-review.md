@@ -1,18 +1,18 @@
 ---
 title: "What Did 2026 Bring to Copilot Studio and Microsoft Foundry?"
-title_fr: "Copilot Studio et Microsoft Foundry : que nous a apporté 2026 ?"
+title_fr: "Copilot Studio et Microsoft Foundry en 2026 : ce qui a vraiment changé, et ce qu'on aimerait avoir en 2027"
 date: 2026-12-25 18:00:00 +0100
 categories: [AI, Architecture]
 tags: [copilot-studio, microsoft-foundry, agentic-ai, ai-evaluation, governance, year-in-review, francais]
-description: "2026 in Copilot Studio and Microsoft Foundry, month by month: what went GA, what is still in preview, what closed, and the part no release will do for you."
-description_fr: "2026 dans Copilot Studio et Microsoft Foundry, mois par mois : ce qui est en GA, ce qui reste en preview, ce qui a fermé, et ce qu'aucune release ne fera pour vous."
+description: "2026 in Copilot Studio and Microsoft Foundry, month by month: what went GA, what is still in preview, what closed, and what would be great to have in 2027."
+description_fr: "2026 dans Copilot Studio et Microsoft Foundry, mois par mois : ce qui est en GA, ce qui reste en preview, ce qui s'est arrêté, et ce qu'on aimerait avoir en 2027."
 mermaid: false
 image:
   path: /assets/img/posts/agents-2026-0-metro-en.png
   alt: "2026 as a metro map: a Copilot Studio line and a Foundry line, one milestone per month, meeting in March and October"
 image_fr:
   path: /assets/img/posts/agents-2026-0-metro-fr.png
-  alt: "2026 en plan de métro : une ligne Copilot Studio et une ligne Foundry, un jalon par mois, qui se croisent en mars et en octobre"
+  alt: "2026 en plan de métro : la ligne Copilot Studio et la ligne Foundry, avec leurs jalons mois par mois, se croisent en mars et en octobre"
 ---
 
 {% include post-lang-switch.html %}
@@ -21,7 +21,7 @@ image_fr:
 
 I reread a year of release notes for Copilot Studio and Microsoft Foundry and drew them as a metro map: two lines, one milestone per month. It isn't a full list. I kept what changes a design decision.
 
-The two lines meet twice. In March, agent evaluation became generally available (GA) on both. In October, the Microsoft Copilot harness, already in Copilot Studio, reached Foundry. This post walks through the milestones that matter most, what closed along the way, and what 2026 didn't bring. I did the same for [Microsoft Fabric](/posts/microsoft-fabric-2026-review/).
+The two lines meet twice. In March, agent evaluation became generally available (GA) on both. In October, the Microsoft Copilot harness, already in Copilot Studio, reached Foundry. This post walks through the milestones that matter most, what closed along the way, what 2026 didn't bring, and what I'd love to see in 2027. I did the same for [Microsoft Fabric](/posts/microsoft-fabric-2026-review/).
 
 ## How it works today: two lines, one destination
 
@@ -79,7 +79,7 @@ A2A went GA in Copilot Studio in April and in Foundry in September. Computer use
 I'd choose in this order: a tool or connector, then A2A, then computer use. Each step reaches more systems and is harder to control. For [computer use](https://learn.microsoft.com/microsoft-copilot-studio/computer-use), two details belong in your design:
 
 - **The cost follows the steps.** A step costs 5 Copilot Credits, or 15 with a premium model. Microsoft's example, a four-step time sheet, costs 20 credits per run.
-- **Access is open by default.** The agent can act on any website or application until you turn on access control and list the allowed ones.
+- **On the standard harness, access is open by default.** The agent can act on any website or application until you turn on access control and list the allowed ones. The version for the Copilot harness, in preview, does the opposite: [no website opens](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/computer-use-overview#manage-website-access) until an admin decides so.
 
 *Trade-off:* computer use unlocks a legacy application in days, but you now depend on its screens. Plan the API anyway.
 
@@ -93,7 +93,10 @@ On the Foundry line, hosted agents went GA the same month, each with its own Ent
 
 This is the change I'd show a security team first. **An agent is no longer a feature inside an app. It's an identity, with permissions, logs and a lifecycle.**
 
-Two limits to know. Copilot Studio agents created before the change keep their app registration until they are migrated. And an identity doesn't give you an owner: someone still has to answer for the agent when its maker changes team.
+Two things to check in your tenant:
+
+- **Older agents.** Copilot Studio agents created before the change keep their app registration until they are migrated.
+- **The sponsor.** Copilot Studio records the agent's owner as the [sponsor](https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview#work-with-agent-identities) of its identity. When that person changes team or leaves, Entra can [pass the role to their manager](https://learn.microsoft.com/entra/id-governance/agent-sponsor-tasks), but only if you set up a lifecycle workflow and have the license for it. Without that, it's on you to remember.
 
 ## October: the lines meet again
 
@@ -172,6 +175,22 @@ The first answer is fluent, confident and 24% off. The exit code is 1, so a CI p
 
 I ran this script locally on the sample above, not against a live agent. It's a starting point: "contains" is a blunt check, and one right number in an answer can hide a wrong one next to it. For a fuller version on Fabric data agents, with golden SQL and a calibrated critic, see [ground truth and release gates](/posts/fabric-data-agent-evaluation-ground-truth/).
 
+## What would be great in 2027
+
+![Four problems and four wishes for 2027: a built-in release gate, gradual rollout with rollback, computer use closed by default, one spending limit per agent](/assets/img/posts/agents-2026-8-wishes-en.png)
+
+This part is opinion. Each wish starts from a problem you can meet today.
+
+**A built-in release gate that reads the answers.** Copilot Studio warns you when an agent has no evaluation, but [the warning doesn't block publishing](https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results). To block a release, you assemble the gate yourself with the [Copilot Agent Kit](https://learn.microsoft.com/microsoft-copilot-studio/guidance/alm#establish-a-testing-strategy-and-quality-gates). In Foundry, the default CI/CD workflow deploys the agent, sends it a greeting and [doesn't read the reply](https://devblogs.microsoft.com/foundry/cicd-for-microsoft-foundry-prompt-agents/). I'd love one setting in the pipeline: below 90% right answers, nothing ships. Every team would have a gate, including those with nobody to build one.
+
+**Gradual rollout and a real rollback.** With Foundry hosted agents, one version takes 100% of the traffic: [traffic splitting isn't supported](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent-production#roll-out-a-production-version). In Copilot Studio, going back after a model change means [redeploying the last validated version](https://learn.microsoft.com/microsoft-copilot-studio/guidance/manage-agent-model-migration#migration-phases) of the solution. It would be great to open a new version to 5% of users, look at the results, then continue or go back in one click. A regression would reach a few people, not the whole company.
+
+**Computer use closed by default, everywhere.** The Copilot harness shows the way: no website opens until an admin says so. But it's in preview (GA is [planned for January 2027](https://www.microsoft.com/microsoft-365/roadmap?featureid=576272)) and limited to public websites without sign-in. On the standard harness, the only one in GA and the only one that drives desktop applications, everything is open by default and the agent uses the maker's credentials. I'd like the same rule on both: an allow list that starts empty. Security would no longer depend on a box someone has to remember to tick.
+
+**One spending limit per agent, everything included.** Copilot Studio can turn off an agent that goes over its monthly limit, but [not the agent flows it calls](https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity#manage-monthly-consumption-limits-for-copilot-studio-agents). In Foundry, [cost controls](https://learn.microsoft.com/azure/foundry/concepts/cost-controls), in preview, count model tokens only, and not those of Claude. Compute and tools stay outside. It would be great to set one amount, in euros or dollars, for the model, the tools, the flows and the compute. You could finally announce a budget per agent, and keep it.
+
+I looked for these four in the Copilot Studio entries of the Microsoft 365 roadmap and in Foundry's Ignite 2026 announcements. Apart from computer use going GA, I found nothing (as of November 2026). If you've seen something, tell me.
+
 ## Pitfalls
 
 - **Reading "GA" too broadly.** A2A is GA in Copilot Studio, but it's still in preview for agents on the Microsoft Copilot harness. Check the status for *your* harness.
@@ -183,34 +202,34 @@ I ran this script locally on the sample above, not against a live agent. It's a 
 ## Takeaways
 
 1. **March is the date to remember:** evaluation is GA on both lines, so "we can't test agents" is no longer an excuse.
-2. **Every new agent has an identity.** Give it an owner too.
+2. **Every new agent has an identity.** Check that its sponsor is the right person, and plan who takes over.
 3. **Take the most controlled route that works:** tool, then A2A, then screen.
 4. **Choose the harness by the shape of the work**, not by its release date.
 5. **Write twenty expected answers in January.** It's the part no release will do for you.
 
-*Which of these milestones changed your year? Tell me on [LinkedIn](https://www.linkedin.com/in/aminata-marietou-gueye/).*
+*Which of these milestones changed your year, and what would you love to have in 2027? Tell me on [LinkedIn](https://www.linkedin.com/in/aminata-marietou-gueye/).*
 
 </div>
 
 <div class="post-lang" lang="fr" markdown="1">
 
-J'ai relu un an de release notes de Copilot Studio et de Microsoft Foundry, et je les ai dessinées comme un plan de métro : deux lignes, un jalon par mois. Ce n'est pas une liste complète. J'ai gardé ce qui change une décision de conception.
+J'ai relu un an de release notes de Copilot Studio et de Microsoft Foundry, et j'en ai fait un plan de métro : deux lignes, avec un seul jalon par ligne et par mois. La liste n'est donc pas exhaustive. J'ai retenu ce qui peut changer vos choix de design.
 
-Les deux lignes se croisent deux fois. En mars, l'évaluation des agents passe en GA (disponibilité générale) sur les deux. En octobre, le Microsoft Copilot harness, déjà présent dans Copilot Studio, arrive dans Foundry. Cet article parcourt les jalons qui comptent le plus, ce qui a fermé en chemin, et ce que 2026 n'a pas apporté. J'ai fait le même exercice pour [Microsoft Fabric](/posts/microsoft-fabric-2026-review/?lang=fr).
+Les deux lignes se croisent deux fois. En mars, l'évaluation des agents passe en GA (general availability) des deux côtés. En octobre, le Microsoft Copilot harness, déjà disponible dans Copilot Studio, arrive dans Foundry. Je reviens ici sur les jalons les plus importants, sur ce qui s'est arrêté en route, sur ce qui reste à votre charge et sur ce que j'aimerais voir arriver en 2027. C'est le pendant de mon [bilan 2026 de Microsoft Fabric](/posts/microsoft-fabric-2026-review/?lang=fr).
 
-## Comment ça fonctionne aujourd'hui : deux lignes, une seule destination
+## Comment ça fonctionne aujourd'hui : deux lignes, une même destination
 
-![Copilot Studio et Microsoft Foundry comparés : ce que vous fournissez, ce qui exécute l'agent, ce que vous payez, quand partir de là](/assets/img/posts/agents-2026-1-two-lines-fr.png)
+![Copilot Studio et Microsoft Foundry comparés : ce que vous apportez, ce qui fait tourner l'agent, ce que vous payez, quand choisir l'un ou l'autre](/assets/img/posts/agents-2026-1-two-lines-fr.png)
 
-D'abord les bases, pour que tout le monde parte du même niveau.
+Quelques bases d'abord, pour que tout le monde parte du même niveau.
 
-**Un agent, c'est un modèle et une boucle.** Il lit une demande, décide quoi faire, appelle des tools, lit les résultats et répond. Le logiciel qui exécute cette boucle s'appelle un [harness](https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview).
+**Un agent, c'est un modèle qui tourne en boucle.** Il lit la demande, décide quoi faire, appelle des tools, lit les résultats, puis recommence ou répond. Le logiciel qui pilote cette boucle s'appelle un [harness](https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview).
 
-**Copilot Studio** est la ligne low-code. Vous décrivez l'agent, vous ajoutez des connaissances et des tools, puis vous le publiez dans un canal comme Teams. Microsoft gère le reste, et l'usage se mesure en Copilot Credits.
+**Copilot Studio**, c'est la ligne low-code. Vous décrivez l'agent, vous lui donnez des sources et des tools, puis vous le publiez dans un canal comme Teams. Microsoft s'occupe du reste, et la consommation se compte en Copilot Credits.
 
-**Microsoft Foundry** est la ligne pro-code. Un *prompt agent* est une définition que Foundry Agent Service exécute pour vous. Un [*hosted agent*](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) est votre propre code, dans un conteneur, sur l'infrastructure de Microsoft.
+**Microsoft Foundry**, c'est la ligne pro-code. Avec un *prompt agent*, vous écrivez la définition et Foundry Agent Service l'exécute. Avec un [*hosted agent*](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents), vous apportez votre propre code, dans un container, et il tourne sur l'infrastructure de Microsoft.
 
-**Vous pouvez les combiner.** Un agent Copilot Studio peut appeler un agent Foundry. La vraie question est de savoir qui sera responsable de chaque partie.
+**Les deux se combinent.** Un agent Copilot Studio peut appeler un agent Foundry. La vraie question, c'est de savoir qui sera l'owner de chaque morceau.
 
 ## L'année, mois par mois
 
@@ -222,85 +241,88 @@ D'abord les bases, pour que tout le monde parte du même niveau.
 | Avril | Agent-to-agent (A2A), GA | Agent Framework 1.0, GA |
 | Mai | Computer use, GA | |
 | Juin | Microsoft Copilot harness, preview | [Modèles Claude, GA](https://claude.com/changelog/claude-in-microsoft-foundry-generally-available) |
-| Juillet | Entra Agent ID sur chaque nouvel agent | Hosted agents, GA |
-| Août | Connexion Fabric IQ, preview | |
+| Juillet | Entra Agent ID pour chaque nouvel agent | Hosted agents, GA |
+| Août | Connexion à Fabric IQ, preview | |
 | Septembre | | Routines et A2A, GA |
 | **Octobre** | **Upgrade vers le Copilot harness, preview** | **Copilot harness, preview** |
-| Novembre | Memory, GA progressive selon les régions | Voice agents, GA |
+| Novembre | Memory, GA en cours de déploiement selon les régions | Voice agents, GA |
 | Décembre | | CI/CD des prompt agents, preview |
 
-Une case vide signifie que je n'ai rien retenu, pas que rien n'est sorti. Les statuts sont ceux de la sortie, d'après les [release notes de Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/whats-new) et le [blog Foundry](https://devblogs.microsoft.com/foundry/category/whats-new/).
+Une case vide veut dire que je n'ai rien retenu ce mois-là, pas qu'il n'y a eu aucune release. Le statut indiqué est celui du jour de la sortie, d'après les [release notes de Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/whats-new) et le [blog Foundry](https://devblogs.microsoft.com/foundry/category/whats-new/).
 
-## Mars : l'évaluation arrive, et c'est mon jalon de l'année
+## Mars : on peut enfin évaluer ses agents, et c'est mon jalon de l'année
 
-![Méthodes de test de Copilot Studio : Answer quality se passe de résultat attendu ; Meaning, Exact, Keyword match et Tool use comparent avec votre ground truth](/assets/img/posts/agents-2026-2-proof-fr.png)
+![Les méthodes de test de Copilot Studio : Answer quality fonctionne sans réponse attendue ; Meaning match, Exact match, Keyword match et Tool use comparent avec votre ground truth](/assets/img/posts/agents-2026-2-proof-fr.png)
 
-Foundry l'a [annoncée le 16 mars](https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/generally-available-evaluations-monitoring-and-tracing-in/ba-p/4502760), Copilot Studio [le 31 mars](https://techcommunity.microsoft.com/blog/copilot-studio-blog/agent-evaluation-in-microsoft-copilot-studio-is-now-generally-available/4507392). Avant cela, « on l'a testé » voulait souvent dire que quelqu'un avait posé dix questions dans une fenêtre de chat.
+Foundry l'a [annoncé le 16 mars](https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/generally-available-evaluations-monitoring-and-tracing-in/ba-p/4502760), Copilot Studio [le 31 mars](https://techcommunity.microsoft.com/blog/copilot-studio-blog/agent-evaluation-in-microsoft-copilot-studio-is-now-generally-available/4507392). Avant, « on l'a testé » voulait souvent dire que quelqu'un avait posé dix questions dans une fenêtre de chat.
 
-Il y a pourtant un piège. Dans Copilot Studio, chaque jeu de test démarre avec une méthode appelée [Answer quality](https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-overview). Elle vérifie que la réponse est pertinente, fondée sur les sources, complète, et que l'agent a tenté de répondre. **Elle ne vous demande pas la réponse attendue.**
+Il y a quand même un piège. Dans Copilot Studio, tout nouveau jeu de test démarre avec la méthode [Answer quality](https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-overview). Elle regarde si la réponse est pertinente, complète, appuyée sur les sources, et si l'agent a bien essayé de répondre. **Mais elle ne vous demande jamais quelle était la bonne réponse.**
 
-Un agent peut donc obtenir une bonne note avec un chiffre faux, du moment que ce chiffre vient d'un document récupéré. La grille tarifaire de l'an dernier est une source, elle aussi.
+Un agent peut donc avoir une bonne note avec un chiffre faux, tant que ce chiffre figure dans un document qu'il a retrouvé. La grille tarifaire de l'an dernier, c'est aussi une source.
 
-Les méthodes qui repèrent ce cas sont celles qui comparent avec ce que vous avez écrit : Meaning match, Exact match, Keyword match, Tool use. Pour Meaning match, vérifiez aussi le score de réussite : par défaut, il est de 50 sur 100.
+Pour repérer ce genre d'erreur, il faut une méthode qui compare avec ce que vous avez écrit : Meaning match, Exact match, Keyword match ou Tool use. Avec Meaning match, regardez aussi le score minimum pour réussir le test : il est à 50 sur 100 par défaut.
 
-**Mon choix par défaut :** Answer quality partout, et une réponse attendue pour chaque question où une erreur coûte quelque chose.
+**Ma règle par défaut :** Answer quality partout, et une réponse attendue pour toutes les questions où une erreur a un coût.
 
 ## Avril et mai : les agents sortent de leur plateforme
 
-![Trois façons d'atteindre un système : tool ou connecteur, agent-to-agent, computer use, du plus au moins contrôlé](/assets/img/posts/agents-2026-3-reach-fr.png)
+![Trois façons d'atteindre un système : tool ou connecteur, agent-to-agent, computer use, de la plus contrôlée à la moins contrôlée](/assets/img/posts/agents-2026-3-reach-fr.png)
 
-A2A passe en GA dans Copilot Studio en avril, puis dans Foundry en septembre. Computer use suit dans Copilot Studio en mai : l'agent travaille sur un écran, avec une souris et un clavier virtuels, dans des applications sans API.
+A2A passe en GA en avril dans Copilot Studio, et en septembre dans Foundry. En mai, c'est au tour de computer use dans Copilot Studio : l'agent utilise un écran, une souris et un clavier virtuels pour travailler dans des applications qui n'ont pas d'API.
 
-Je choisirais dans cet ordre : un tool ou un connecteur, puis A2A, puis computer use. Chaque étape atteint plus de systèmes et se contrôle moins facilement. Pour [computer use](https://learn.microsoft.com/microsoft-copilot-studio/computer-use), deux détails ont leur place dans votre conception :
+Je les prendrais dans cet ordre : d'abord un tool ou un connecteur, puis A2A, et computer use en dernier recours. À chaque étape, l'agent atteint plus de systèmes, mais vous le contrôlez moins bien. Avec [computer use](https://learn.microsoft.com/microsoft-copilot-studio/computer-use), pensez à deux choses dès le design :
 
-- **Le coût suit les étapes.** Une étape coûte 5 Copilot Credits, ou 15 avec un modèle premium. L'exemple de Microsoft, une feuille de temps en quatre étapes, coûte 20 crédits par exécution.
-- **L'accès est ouvert par défaut.** L'agent peut agir sur n'importe quel site ou application tant que vous n'avez pas activé le contrôle d'accès et listé ce qui est autorisé.
+- **Chaque action se paie.** Une étape coûte 5 Copilot Credits, ou 15 avec un modèle premium. Dans l'exemple de Microsoft, remplir une feuille de temps prend quatre étapes, soit 20 crédits à chaque exécution.
+- **Avec le standard harness, tout est ouvert par défaut.** L'agent peut agir sur n'importe quel site ou application, tant que vous n'avez pas activé l'access control et listé ce qui est autorisé. La version pour le Copilot harness, en preview, fait l'inverse : [aucun site n'est accessible](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/computer-use-overview#manage-website-access) tant qu'un admin ne l'a pas décidé.
 
-*Compromis :* computer use débloque une application legacy en quelques jours, mais vous dépendez désormais de ses écrans. Prévoyez l'API quand même.
+*Point d'attention :* computer use peut débloquer une application legacy en quelques jours, mais vous dépendez ensuite de ses écrans. Gardez l'API dans votre roadmap.
 
-## Juillet : chaque agent reçoit un badge
+## Juillet : chaque agent a son badge
 
 ![Identité, accès et contrôles pour les agents Copilot Studio et les hosted agents de Foundry](/assets/img/posts/agents-2026-4-identity-fr.png)
 
-Depuis juillet, Copilot Studio crée un [Microsoft Entra Agent ID](https://learn.microsoft.com/microsoft-copilot-studio/admin-use-entra-agent-identities) pour chaque nouvel agent, sans opt-out. (La page de la fonctionnalité indique mai, les release notes juillet.) Les connecteurs utilisés par un agent apparaissent comme des permissions d'API sur cette identité, et Conditional Access peut les cibler.
+Depuis juillet, Copilot Studio crée un [Microsoft Entra Agent ID](https://learn.microsoft.com/microsoft-copilot-studio/admin-use-entra-agent-identities) pour chaque nouvel agent, sans opt-out possible. (La page de la fonctionnalité parle de mai, les release notes de juillet.) Les connecteurs de l'agent apparaissent comme des API permissions sur cette identité, et vous pouvez la cibler avec Conditional Access.
 
-Sur la ligne Foundry, les hosted agents passent en GA le même mois, chacun avec sa propre identité Entra. En novembre, les [network egress controls](https://learn.microsoft.com/azure/foundry/agents/how-to/add-hosted-agent-guardrails#network-egress-controls) passent en GA pour eux : vous décidez quels hôtes l'agent peut appeler, et la règle s'applique en dehors de sa sandbox.
+Côté Foundry, les hosted agents passent en GA le même mois, chacun avec sa propre identité Entra. En novembre, les [network egress controls](https://learn.microsoft.com/azure/foundry/agents/how-to/add-hosted-agent-guardrails#network-egress-controls) complètent le tout, en GA également : vous choisissez les hosts que l'agent a le droit d'appeler, et la règle s'applique en dehors de sa sandbox.
 
-C'est le changement que je montrerais en premier à une équipe sécurité. **Un agent n'est plus une fonctionnalité dans une application. C'est une identité, avec des permissions, des logs et un cycle de vie.**
+Si je devais montrer une seule nouveauté à une équipe sécurité, ce serait celle-là. **Un agent n'est plus une simple fonctionnalité dans une application. C'est une identité, avec des permissions, des logs et un cycle de vie.**
 
-Deux limites à connaître. Les agents Copilot Studio créés avant ce changement gardent leur app registration jusqu'à leur migration. Et une identité ne désigne pas un responsable : quelqu'un doit toujours répondre de l'agent quand son créateur change d'équipe.
+Deux points à vérifier chez vous :
 
-## Octobre : les lignes se croisent à nouveau
+- **Les anciens agents.** Ceux créés dans Copilot Studio avant ce changement gardent leur app registration tant qu'ils n'ont pas été migrés.
+- **Le sponsor.** Copilot Studio enregistre l'owner de l'agent comme [sponsor](https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview#work-with-agent-identities) de son identité. S'il change d'équipe ou quitte l'entreprise, Entra peut [transmettre ce rôle à son manager](https://learn.microsoft.com/entra/id-governance/agent-sponsor-tasks), à condition d'avoir configuré un lifecycle workflow et d'avoir la licence qui va avec. Sans cela, c'est à vous d'y penser.
 
-![Standard harness et Microsoft Copilot harness : forme du travail, qui décide du chemin, risque à surveiller](/assets/img/posts/agents-2026-5-harness-fr.png)
+## Octobre : les deux lignes se recroisent
 
-Copilot Studio a ouvert le Microsoft Copilot harness en preview en juin. En octobre, il ajoute un outil, en preview, pour y migrer des agents existants, et Foundry introduit [un Copilot harness pour les prompt agents](https://learn.microsoft.com/azure/foundry/agents/how-to/use-tools-skills-copilot-harness), lui aussi en preview.
+![Standard harness et Microsoft Copilot harness : le type de travail, qui décide du chemin, le risque à surveiller](/assets/img/posts/agents-2026-5-harness-fr.png)
 
-Il convient aux travaux longs : plusieurs étapes, de gros fichiers, des résultats à vérifier en chemin. Le standard harness reste le meilleur choix pour des conversations courtes et nombreuses. Les [recommandations](https://learn.microsoft.com/microsoft-copilot-studio/guidance/choose-harness) de Microsoft le disent : un harness plus puissant peut en faire trop sur un problème simple, avec plus de crédits et de latence pour le même résultat.
+Copilot Studio propose le Microsoft Copilot harness en preview depuis juin. En octobre arrive un outil, lui aussi en preview, pour y faire passer les agents existants. Le même mois, Foundry lance [son Copilot harness pour les prompt agents](https://learn.microsoft.com/azure/foundry/agents/how-to/use-tools-skills-copilot-harness), toujours en preview.
 
-**Mon choix par défaut :** ne pas migrer un agent qui fonctionne. Reconstruisez-le sur le nouveau harness quand la tâche dépasse l'ancien, et comparez les deux sur le même jeu de test. Dans Foundry, le harness se choisit à la création de l'agent : prévoyez un nouvel agent, pas une bascule.
+Il est fait pour les tâches longues : plusieurs étapes, de gros fichiers, des résultats à vérifier au fur et à mesure. Pour des échanges courts et très nombreux, le standard harness reste le bon choix. Microsoft le dit d'ailleurs dans [son guide](https://learn.microsoft.com/microsoft-copilot-studio/guidance/choose-harness) : sur un problème simple, un harness plus puissant peut en faire trop, et vous payez plus de crédits et plus de latence pour le même résultat.
 
-## Ce qui a fermé en chemin
+**Ma règle par défaut :** on ne migre pas un agent qui marche. Quand une tâche devient trop complexe pour lui, reconstruisez-le sur le nouveau harness et comparez les deux avec le même jeu de test. Dans Foundry, le harness se choisit à la création : il faudra créer un nouvel agent, pas simplement changer un paramètre.
 
-![Ce qui a fermé ou va fermer : stored completions, WhatsApp via Azure Communication Services, workflows visuels de Foundry, ancien onboarding Defender, Prompt flow](/assets/img/posts/agents-2026-6-closed-fr.png)
+## Ce qui s'est arrêté en route
 
-Les bilans de fin d'année les citent rarement. Ce sont pourtant elles qui cassent des choses.
+![Ce qui s'est arrêté ou va s'arrêter : stored completions, WhatsApp via Azure Communication Services, visual workflows de Foundry, ancien onboarding Defender, Prompt flow](/assets/img/posts/agents-2026-6-closed-fr.png)
 
-- **15 oct. 2026 :** les [stored completions](https://learn.microsoft.com/azure/foundry-classic/openai/how-to/stored-completions-retirement) de Foundry. *Alternative :* Responses API et agent traces.
-- **23 oct. 2026 :** les nouvelles [connexions WhatsApp](https://learn.microsoft.com/microsoft-copilot-studio/publication-add-bot-to-whatsapp) via Azure Communication Services dans Copilot Studio. *Bon à savoir :* les agents déjà connectés continuent de fonctionner.
-- **1er déc. 2026 :** le [designer visuel de workflows](https://learn.microsoft.com/azure/foundry/agents/concepts/workflow#migration-guide) de Foundry, jamais sorti de preview. *Alternative :* Agent Framework, ou votre YAML exporté dans un hosted agent.
-- **23 déc. 2026 :** l'ancien onboarding Defender pour Copilot Studio. *Alternative :* [de nouvelles règles de blocage à créer](/posts/copilot-studio-defender-protection-temps-reel/).
-- **20 avr. 2027 :** [Prompt flow](https://learn.microsoft.com/azure/foundry-classic/how-to/prompt-flow-migration-overview). *Alternative :* Agent Framework.
+On parle peu de ces dates dans les bilans de fin d'année, alors que ce sont elles qui cassent des projets.
 
-Le designer de workflows est la leçon de l'année : **une preview peut fermer avant même d'atteindre la GA.** Si vous construisez dessus, écrivez d'abord votre plan de sortie.
+- **15 octobre 2026 :** fin des [stored completions](https://learn.microsoft.com/azure/foundry-classic/openai/how-to/stored-completions-retirement) dans Foundry. *À la place :* Responses API et agent traces.
+- **23 octobre 2026 :** plus de nouvelle [connexion WhatsApp](https://learn.microsoft.com/microsoft-copilot-studio/publication-add-bot-to-whatsapp) via Azure Communication Services dans Copilot Studio. *À savoir :* les agents déjà connectés continuent de fonctionner.
+- **1er décembre 2026 :** fin du [visual workflow designer](https://learn.microsoft.com/azure/foundry/agents/concepts/workflow#migration-guide) de Foundry, qui n'est jamais sorti de preview. *À la place :* Agent Framework, ou votre YAML exporté dans un hosted agent.
+- **23 décembre 2026 :** fin de l'ancien onboarding Defender pour Copilot Studio. *À la place :* [de nouvelles règles de blocage, à créer vous-même](/posts/copilot-studio-defender-protection-temps-reel/).
+- **20 avril 2027 :** fin de [Prompt flow](https://learn.microsoft.com/azure/foundry-classic/how-to/prompt-flow-migration-overview). *À la place :* Agent Framework.
+
+Pour moi, la leçon de l'année vient du workflow designer : **une preview peut disparaître sans jamais passer en GA.** Avant de construire dessus, écrivez votre plan de sortie.
 
 ## Ce que 2026 n'a pas apporté : votre ground truth
 
-![Quatre étapes : écrire la réponse attendue, interroger l'agent, comparer, bloquer la livraison en cas d'échec](/assets/img/posts/agents-2026-7-gap-fr.png)
+![Quatre étapes : écrire la réponse attendue, poser la question à l'agent, comparer, bloquer la release si le test échoue](/assets/img/posts/agents-2026-7-gap-fr.png)
 
-Les deux plateformes savent désormais exécuter des tests, les noter et les suivre en production. Aucune ne peut vous dire quelle est la bonne réponse.
+Les deux plateformes savent maintenant lancer des tests, donner une note et suivre les résultats en production. Mais aucune ne peut deviner la bonne réponse à votre place.
 
-Vous pouvez commencer sans aucune plateforme. Exportez les réponses de l'agent dans un fichier CSV, à côté de la réponse validée par vos utilisateurs métier. Les données sont ici synthétiques :
+Pas besoin de plateforme pour commencer. Exportez les réponses de l'agent dans un fichier CSV et ajoutez, à côté, la réponse validée par le métier. En voici un exemple fictif :
 
 ```text
 question,check,expected,answer
@@ -309,7 +331,7 @@ How many orders were cancelled?,number,2101,"2,101 orders were cancelled."
 What is the margin forecast for 2030?,contains,not available,"This forecast is not available in my sources."
 ```
 
-Puis comparez. Ce script n'a besoin que de Python :
+Il ne reste plus qu'à comparer. Le script n'a besoin que de Python :
 
 ```python
 import csv, re, sys
@@ -343,26 +365,42 @@ FAIL  What were net sales in Q3?
 2/3 right
 ```
 
-La première réponse est fluide, assurée, et fausse de 24 %. Le code de sortie vaut 1, donc un pipeline de CI s'arrête là. Le troisième cas compte tout autant : il vérifie que l'agent admet ce qu'il ne sait pas.
+La première réponse est claire, bien tournée, et fausse de 24 %. L'exit code vaut 1, donc votre pipeline de CI s'arrête là. Le troisième cas est tout aussi important : il vérifie que l'agent sait dire qu'il ne sait pas.
 
-J'ai exécuté ce script en local sur l'exemple ci-dessus, pas sur un agent réel. C'est un point de départ : « contains » est un contrôle grossier, et un chiffre juste dans une réponse peut en cacher un faux juste à côté. Pour une version plus complète sur les Fabric data agents, avec golden SQL et critic calibré, voir [ground truth et release gates](/posts/fabric-data-agent-evaluation-ground-truth/) (en anglais).
+J'ai testé ce script en local sur l'exemple ci-dessus, pas sur un agent réel. Voyez-le comme un point de départ : « contains » reste un contrôle assez grossier, et un chiffre juste peut en cacher un faux dans la même réponse. Pour aller plus loin avec les Fabric data agents, du golden SQL et un critic calibré, lisez [mon article sur le ground truth et les release gates](/posts/fabric-data-agent-evaluation-ground-truth/) (en anglais).
 
-## Les pièges
+## Ce qu'on aimerait avoir en 2027
 
-- **Lire « GA » trop largement.** A2A est en GA dans Copilot Studio, mais encore en preview pour les agents sur le Microsoft Copilot harness. Vérifiez le statut pour *votre* harness.
-- **Se fier à une note sans réponse attendue.** Elle dit seulement que la réponse se tient.
-- **Laisser computer use ouvert.** Activez le contrôle d'accès avant la première exécution.
-- **Migrer parce que c'est nouveau.** Demandez-vous quel cas de test le nouveau harness corrige.
-- **Miser sur une preview sans plan de sortie.** Voir la liste ci-dessus.
+![Quatre problèmes et quatre souhaits pour 2027 : une release gate intégrée, un déploiement progressif avec rollback, computer use fermé par défaut, une seule limite de dépense par agent](/assets/img/posts/agents-2026-8-wishes-fr.png)
+
+Ici, je donne mon avis. Chaque souhait part d'un problème que vous pouvez rencontrer dès aujourd'hui.
+
+**Une release gate intégrée, qui lit les réponses.** Copilot Studio vous prévient quand un agent n'a pas été évalué, mais [cela ne vous empêche pas de publier](https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results). Pour bloquer vraiment, il faut monter la gate soi-même avec le [Copilot Agent Kit](https://learn.microsoft.com/microsoft-copilot-studio/guidance/alm#establish-a-testing-strategy-and-quality-gates). Côté Foundry, le workflow CI/CD proposé par défaut déploie l'agent, lui dit bonjour, et [ne lit pas sa réponse](https://devblogs.microsoft.com/foundry/cicd-for-microsoft-foundry-prompt-agents/). J'aimerais un simple paramètre dans le pipeline : sous 90 % de bonnes réponses, on ne publie pas. Toutes les équipes auraient une release gate, y compris celles qui n'ont personne pour la construire.
+
+**Un déploiement progressif et un vrai rollback.** Avec les hosted agents de Foundry, 100 % du trafic va vers une seule version : [le traffic splitting n'est pas supporté](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent-production#roll-out-a-production-version). Dans Copilot Studio, revenir en arrière après un changement de modèle oblige à [redéployer la dernière version validée](https://learn.microsoft.com/microsoft-copilot-studio/guidance/manage-agent-model-migration#migration-phases) de la solution. J'aimerais ouvrir une nouvelle version à 5 % des utilisateurs, regarder les résultats, puis continuer ou revenir en arrière en un clic. Une régression toucherait quelques personnes, pas toute l'entreprise.
+
+**Computer use fermé par défaut, partout.** Le Copilot harness montre la voie : aucun site accessible sans l'accord d'un admin. Mais il est en preview (la GA est [annoncée pour janvier 2027](https://www.microsoft.com/microsoft-365/roadmap?featureid=576272)) et se limite aux sites publics, sans connexion. Avec le standard harness, le seul en GA et le seul qui pilote des applications desktop, tout reste ouvert par défaut, et l'agent utilise les credentials du maker. J'aimerais la même règle des deux côtés : une allow list vide au départ. La sécurité ne dépendrait plus d'une case que quelqu'un doit penser à cocher.
+
+**Une seule limite de dépense par agent, tout compris.** Copilot Studio peut couper un agent qui dépasse sa limite mensuelle, mais [pas les agent flows qu'il appelle](https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity#manage-monthly-consumption-limits-for-copilot-studio-agents). Dans Foundry, les [cost controls](https://learn.microsoft.com/azure/foundry/concepts/cost-controls), en preview, ne comptent que les tokens des modèles, et pas ceux de Claude. Le compute et les tools restent en dehors. J'aimerais fixer un seul montant en euros pour le modèle, les tools, les flows et le compute. On pourrait enfin annoncer un budget par agent, et le tenir.
+
+J'ai cherché ces quatre sujets dans les entrées Copilot Studio de la roadmap Microsoft 365 et dans les annonces Foundry d'Ignite 2026. En dehors de la GA de computer use, je n'ai rien trouvé (état à novembre 2026). Si vous avez vu passer quelque chose, dites-le-moi.
+
+## Les pièges à éviter
+
+- **Croire qu'une GA vaut partout.** A2A est en GA dans Copilot Studio, mais encore en preview pour les agents qui tournent sur le Microsoft Copilot harness. Vérifiez le statut pour *votre* harness.
+- **Se contenter d'une bonne note sans réponse attendue.** Elle dit que la réponse est bien écrite, pas qu'elle est juste.
+- **Laisser computer use ouvert.** Activez l'access control avant la toute première exécution.
+- **Migrer parce que c'est nouveau.** Demandez-vous d'abord quel cas de test le nouveau harness va corriger.
+- **Miser sur une preview sans plan de sortie.** Le workflow designer vient de le rappeler.
 
 ## À retenir
 
-1. **Mars est la date à retenir :** l'évaluation est en GA sur les deux lignes, donc « on ne sait pas tester les agents » n'est plus une excuse.
-2. **Chaque nouvel agent a une identité.** Donnez-lui aussi un responsable.
-3. **Prenez la voie la plus contrôlée qui marche :** tool, puis A2A, puis écran.
-4. **Choisissez le harness selon la forme du travail**, pas selon sa date de sortie.
-5. **Écrivez vingt réponses attendues en janvier.** C'est la partie qu'aucune release ne fera pour vous.
+1. **Mars est la date à retenir :** l'évaluation est en GA sur les deux lignes. « On ne sait pas tester un agent » n'est plus une excuse.
+2. **Chaque nouvel agent a une identité.** Vérifiez que son sponsor est la bonne personne, et prévoyez qui prendra la suite.
+3. **Choisissez toujours l'option la plus contrôlée qui marche :** un tool, puis A2A, puis l'écran.
+4. **Choisissez le harness en fonction du travail à faire**, pas de sa date de sortie.
+5. **Dès janvier, écrivez vingt réponses attendues.** Aucune release ne le fera à votre place.
 
-*Lequel de ces jalons a changé votre année ? Dites-le-moi sur [LinkedIn](https://www.linkedin.com/in/aminata-marietou-gueye/).*
+*Et vous, quel jalon a changé votre année, et qu'aimeriez-vous avoir en 2027 ? On en parle sur [LinkedIn](https://www.linkedin.com/in/aminata-marietou-gueye/).*
 
 </div>
