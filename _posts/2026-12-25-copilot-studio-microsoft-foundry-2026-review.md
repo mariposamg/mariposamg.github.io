@@ -46,7 +46,7 @@ First, the baseline, so everyone starts from the same place.
 | **March** | **Agent evaluation, GA** | **Evaluations, GA** |
 | April | Agent-to-agent (A2A), GA | Agent Framework 1.0, GA |
 | May | Computer use, GA | |
-| June | Microsoft Copilot harness, preview | [Claude models, GA](https://claude.com/changelog/claude-in-microsoft-foundry-generally-available) |
+| June | Microsoft Copilot harness, preview | |
 | July | Entra Agent ID on every new agent | Hosted agents, GA |
 | August | Fabric IQ connection, preview | |
 | September | | Routines and A2A, GA |
@@ -215,7 +215,7 @@ This part is opinion. Each wish starts from a problem you can meet today.
 
 **Computer use closed by default, everywhere.** The Copilot harness shows the way: no website opens until an admin says so. But it's in preview (GA is [planned for January 2027](https://www.microsoft.com/microsoft-365/roadmap?featureid=576272)) and limited to public websites without sign-in. On the standard harness, the only one in GA and the only one that drives desktop applications, everything is open by default and the agent uses the maker's credentials. I'd like the same rule on both: an allow list that starts empty. Security would no longer depend on a box someone has to remember to tick.
 
-**One spending limit per agent, everything included.** Copilot Studio can turn off an agent that goes over its monthly limit, but [not the agent flows it calls](https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity#manage-monthly-consumption-limits-for-copilot-studio-agents). In Foundry, [cost controls](https://learn.microsoft.com/azure/foundry/concepts/cost-controls), in preview, count model tokens only, and not those of Claude. Compute and tools stay outside. It would be great to set one amount, in euros or dollars, for the model, the tools, the flows and the compute. You could finally announce a budget per agent, and keep it.
+**One spending limit per agent, everything included.** Copilot Studio can turn off an agent that goes over its monthly limit, but [not the agent flows it calls](https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity#manage-monthly-consumption-limits-for-copilot-studio-agents). In Foundry, [cost controls](https://learn.microsoft.com/azure/foundry/concepts/cost-controls), in preview, count model tokens only, and not those of every model. Compute and tools stay outside. It would be great to set one amount, in euros or dollars, for the model, the tools, the flows and the compute. You could finally announce a budget per agent, and keep it.
 
 I looked for these four in the Copilot Studio entries of the Microsoft 365 roadmap and in Foundry's Ignite 2026 announcements. Apart from computer use going GA, I found nothing (as of November 2026). If you've seen something, tell me.
 
@@ -269,7 +269,7 @@ Quelques bases d'abord, pour que tout le monde parte du même niveau.
 | **Mars** | **Agent evaluation, GA** | **Evaluations, GA** |
 | Avril | Agent-to-agent (A2A), GA | Agent Framework 1.0, GA |
 | Mai | Computer use, GA | |
-| Juin | Microsoft Copilot harness, preview | [Modèles Claude, GA](https://claude.com/changelog/claude-in-microsoft-foundry-generally-available) |
+| Juin | Microsoft Copilot harness, preview | |
 | Juillet | Entra Agent ID pour chaque nouvel agent | Hosted agents, GA |
 | Août | Connexion à Fabric IQ, preview | |
 | Septembre | | Routines et A2A, GA |
@@ -438,7 +438,7 @@ Ici, je donne mon avis. Chaque souhait part d'un problème que vous pouvez renco
 
 **Computer use fermé par défaut, partout.** Le Copilot harness montre la voie : aucun site accessible sans l'accord d'un admin. Mais il est en preview (la GA est [annoncée pour janvier 2027](https://www.microsoft.com/microsoft-365/roadmap?featureid=576272)) et se limite aux sites publics, sans connexion. Avec le standard harness, le seul en GA et le seul qui pilote des applications desktop, tout reste ouvert par défaut, et l'agent utilise les credentials du maker. J'aimerais la même règle des deux côtés : une allow list vide au départ. La sécurité ne dépendrait plus d'une case que quelqu'un doit penser à cocher.
 
-**Une seule limite de dépense par agent, tout compris.** Copilot Studio peut couper un agent qui dépasse sa limite mensuelle, mais [pas les agent flows qu'il appelle](https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity#manage-monthly-consumption-limits-for-copilot-studio-agents). Dans Foundry, les [cost controls](https://learn.microsoft.com/azure/foundry/concepts/cost-controls), en preview, ne comptent que les tokens des modèles, et pas ceux de Claude. Le compute et les tools restent en dehors. J'aimerais fixer un seul montant en euros pour le modèle, les tools, les flows et le compute. On pourrait enfin annoncer un budget par agent, et le tenir.
+**Une seule limite de dépense par agent, tout compris.** Copilot Studio peut couper un agent qui dépasse sa limite mensuelle, mais [pas les agent flows qu'il appelle](https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity#manage-monthly-consumption-limits-for-copilot-studio-agents). Dans Foundry, les [cost controls](https://learn.microsoft.com/azure/foundry/concepts/cost-controls), en preview, ne comptent que les tokens des modèles, et pas ceux de tous les modèles. Le compute et les tools restent en dehors. J'aimerais fixer un seul montant en euros pour le modèle, les tools, les flows et le compute. On pourrait enfin annoncer un budget par agent, et le tenir.
 
 J'ai cherché ces quatre sujets dans les entrées Copilot Studio de la roadmap Microsoft 365 et dans les annonces Foundry d'Ignite 2026. En dehors de la GA de computer use, je n'ai rien trouvé (état à novembre 2026). Si vous avez vu passer quelque chose, dites-le-moi.
 

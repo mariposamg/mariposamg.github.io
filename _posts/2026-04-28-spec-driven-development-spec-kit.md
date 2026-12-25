@@ -3,7 +3,7 @@ title: "Spec-Driven Development with spec-kit: Stop Vibe Coding, Start Specifyin
 date: 2026-04-28 09:00:00 +0100
 description: "How Spec-Driven Development with GitHub spec-kit keeps AI coding agents aligned with intent: structured specs, plans and tasks instead of vibe coding."
 categories: [Engineering, AI]
-tags: [spec-driven-development, ai-agents, claude-code, github-copilot, software-engineering, genai]
+tags: [spec-driven-development, ai-agents, github-copilot, software-engineering, genai]
 ---
 
 AI coding agents are changing the speed at which we ship — but speed without structure is just faster chaos. The pattern I see repeatedly: an agent generates code that works for the happy path, drifts from the original intent after a few iterations, and leaves the team with a codebase nobody fully understands.
@@ -109,14 +109,14 @@ Resolution order: project-local overrides → installed presets → installed ex
 
 ## AI agent integration
 
-spec-kit works with 30+ AI coding agents including **Claude Code**, GitHub Copilot, Gemini CLI, and Cursor. Integration is through slash commands or agent skills, depending on the agent.
+spec-kit works with 30+ AI coding agents including **GitHub Copilot**, Gemini CLI, and Cursor. Integration is through slash commands or agent skills, depending on the agent.
 
-For Claude Code specifically:
+For example, with an agent that supports slash commands:
 ```bash
 # Install spec-kit
 uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v<version>
 
-# Then use slash commands directly in your Claude Code session
+# Then use slash commands directly in your agent session
 /speckit.constitution
 /speckit.specify
 ```

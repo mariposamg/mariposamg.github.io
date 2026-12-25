@@ -15,7 +15,7 @@ image:
 {: .prompt-tip }
 
 
-Les modèles sémantiques Power BI parlent désormais **MCP**, le Model Context Protocol, le protocole qu'utilisent les assistants IA pour appeler des outils externes. Concrètement, GitHub Copilot, Claude, ChatGPT ou votre propre agent peuvent lire un modèle sémantique, écrire du DAX dessus, renvoyer une réponse et, pour les auteurs de modèles, modifier le modèle lui-même.
+Les modèles sémantiques Power BI parlent désormais **MCP**, le Model Context Protocol, le protocole qu'utilisent les assistants IA pour appeler des outils externes. Concrètement, GitHub Copilot, ChatGPT ou votre propre agent peuvent lire un modèle sémantique, écrire du DAX dessus, renvoyer une réponse et, pour les auteurs de modèles, modifier le modèle lui-même.
 
 Et cela va concerner tous les tenants. Le 4 décembre 2026, Microsoft a annoncé (Message Center MC1579698) que le tenant setting **Users can use the Power BI Model Context Protocol server endpoint** sera **activé par défaut** à partir de début janvier 2027 pour les tenants qui ne l'ont jamais configuré. Le déploiement doit se terminer mi-janvier, et la date limite d'action est le **15 janvier 2027**. Si un admin a déjà fait un choix, Microsoft le conserve ([MC1579698](https://mc.merill.net/message/MC1579698)).
 
@@ -188,7 +188,7 @@ Pour tester vous-même le chemin en lecture seule, voici la configuration GitHub
 ## Pièges
 
 - **Le nom du paramètre n'est pas stable.** La plupart des pages disent « server endpoint », la page de gouvernance Fabric IQ dit « server endpoint**s** (preview) ». Cherchez « Model Context Protocol » dans le portail d'admin.
-- **Une partie de la doc est en retard.** La page des paramètres d'intégration indique encore que les autres clients MCP « doivent être configurés avec des service principals ». La documentation plus récente enregistre une application Entra avec connexion déléguée pour des clients comme Claude Desktop ou ChatGPT ([Learn](https://learn.microsoft.com/power-bi/developer/mcp/remote-mcp-server-external-clients)).
+- **Une partie de la doc est en retard.** La page des paramètres d'intégration indique encore que les autres clients MCP « doivent être configurés avec des service principals ». La documentation plus récente enregistre une application Entra avec connexion déléguée pour des clients comme ChatGPT ([Learn](https://learn.microsoft.com/power-bi/developer/mcp/remote-mcp-server-external-clients)).
 - **GitHub a son propre interrupteur.** Pour les comptes entreprise, l'option « MCP servers in Copilot » est désactivée par défaut sur GitHub.com tant qu'un administrateur ne l'active pas.
 - **N'enregistrez pas les serveurs d'authoring local et hébergé en même temps.** Les outils en double brouillent le routage et consomment des tokens.
 - **Les limites de lignes diffèrent.** Fabric IQ renvoie 250 lignes sauf demande explicite ; les outils DAX d'authoring s'arrêtent à 100 000.

@@ -14,7 +14,7 @@ image:
 {: .prompt-tip }
 
 
-Power BI semantic models now speak **MCP**, the Model Context Protocol that AI assistants use to call external tools. In practice, GitHub Copilot, Claude, ChatGPT or your own agent can read a semantic model, write DAX against it, return an answer, and, for model authors, change the model itself.
+Power BI semantic models now speak **MCP**, the Model Context Protocol that AI assistants use to call external tools. In practice, GitHub Copilot, ChatGPT or your own agent can read a semantic model, write DAX against it, return an answer, and, for model authors, change the model itself.
 
 And it's about to reach every tenant. On 4 December 2026, Microsoft announced (Message Center MC1579698) that the tenant setting **Users can use the Power BI Model Context Protocol server endpoint** will be **enabled by default** starting in early January 2027 for tenants that never configured it. Rollout should finish by mid-January, and the "act by" date is **15 January 2027**. If an admin already made a choice, Microsoft keeps it ([MC1579698](https://mc.merill.net/message/MC1579698)).
 
@@ -187,7 +187,7 @@ To try the read-only path yourself, Microsoft's documented GitHub Copilot CLI co
 ## Pitfalls
 
 - **The setting name isn't stable.** Most pages say "server endpoint", the Fabric IQ governance page says "server endpoint**s** (preview)". Search the admin portal for "Model Context Protocol".
-- **Some docs lag.** The Integration tenant settings page still says other MCP clients "should be configured with service principals". Newer guidance registers an Entra app with delegated sign-in for clients like Claude Desktop or ChatGPT ([Learn](https://learn.microsoft.com/power-bi/developer/mcp/remote-mcp-server-external-clients)).
+- **Some docs lag.** The Integration tenant settings page still says other MCP clients "should be configured with service principals". Newer guidance registers an Entra app with delegated sign-in for clients like ChatGPT ([Learn](https://learn.microsoft.com/power-bi/developer/mcp/remote-mcp-server-external-clients)).
 - **GitHub has its own switch.** For enterprise accounts, "MCP servers in Copilot" is off by default on GitHub.com until an administrator enables it.
 - **Don't register local and hosted authoring servers together.** Overlapping tools confuse routing and burn tokens.
 - **Row limits differ.** Fabric IQ returns 250 rows unless asked for more; authoring DAX tools stop at 100,000.

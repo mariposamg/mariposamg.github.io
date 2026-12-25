@@ -9,7 +9,7 @@ image:
   alt: "Agentic BI on Microsoft Fabric: reference architecture after FabCon 2026"
 ---
 
-> **Updated 20 Nov 2026 with Microsoft Ignite 2026.** Microsoft IQ, Fabric IQ in Excel, ChatGPT, Claude and GitHub Copilot, Fabric apps GA and advanced query generation in data agents. See [What Ignite 2026 adds](#what-ignite-2026-adds).
+> **Updated 20 Nov 2026 with Microsoft Ignite 2026.** Microsoft IQ, Fabric IQ in Excel, ChatGPT and GitHub Copilot, Fabric apps GA and advanced query generation in data agents. See [What Ignite 2026 adds](#what-ignite-2026-adds).
 {: .prompt-tip }
 
 > **Rewritten 14 Nov 2026.** I rewrote this post after FabCon Atlanta (March), FabCon Europe in Barcelona (September) and the Microsoft Fabric roadshow I attended on 5 November. The first version predates Fabric IQ, operations agents and the MCP-based integrations, and parts of it no longer match the product. Component statuses come from Microsoft Learn and the roadshow material, as of 14 November 2026.
@@ -36,7 +36,7 @@ This post gives the reference architecture I use, the status of each building bl
 Ignite (17 to 20 November, San Francisco) pushed the same idea further: the context layer is now the product. The statuses below come from the [Ignite 2026 Book of News](https://news.microsoft.com/events/ignite/2026/book-of-news/).
 
 - **Microsoft IQ is generally available, with no new SKU.** It is the umbrella for Work IQ, Fabric IQ, Foundry IQ and Web IQ, and these context capabilities are generally available across Microsoft Copilot, GitHub Copilot, Microsoft Foundry and any agent harness that speaks MCP.
-- **Your semantic models reach more tools.** Querying Power BI semantic models in Microsoft Copilot is generally available. Fabric IQ in Excel (governed questions and live, Fabric-connected PivotTables), the Fabric IQ connectors for ChatGPT and Claude, and ontologies in GitHub Copilot are in preview.
+- **Your semantic models reach more tools.** Querying Power BI semantic models in Microsoft Copilot is generally available. Fabric IQ in Excel (governed questions and live, Fabric-connected PivotTables), the Fabric IQ connector for ChatGPT, and ontologies in GitHub Copilot are in preview.
 - **Fabric apps and Rayfin are generally available.** Apps run next to the data, behind Entra sign-in and the governance you already have, and can embed conversational exploration of semantic models and data agents.
 - **Less copying.** Salesforce Data 360 can now query supported OneLake data without copying it (generally available).
 - **Better query generation in data agents.** Microsoft announced advanced NL2SQL and advanced DAX generation as generally available in November, rolling out to the standard runtime ([Fabric community blog](https://community.fabric.microsoft.com/tag/fabric%20iq)). Some Learn pages still describe the earlier preview, so check the runtime your agents use.
@@ -94,7 +94,7 @@ A published data agent can surface in four places. Pick based on who asks and wh
 | Microsoft 365 Copilot and Teams | Business users asking ad hoc questions | Semantic models through Fabric IQ; data agents published to the Agent Store, then chat or `@mention` it ([Learn](https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-365-copilot)) | GA (data agents via Fabric IQ tools: coming soon to preview) |
 | Copilot Studio | A business agent that mixes data answers with workflows and other tools | Add the data agent as a tool; several data agents per agent; publish to Teams or Microsoft 365 Copilot ([Learn](https://learn.microsoft.com/fabric/data-science/data-agent-microsoft-copilot-studio-tool)) | GA |
 | Microsoft Foundry | Pro-code multi-agent solutions with tracing | Fabric IQ tool from the OneLake catalog, several data agents, each exposed over MCP ([Learn](https://learn.microsoft.com/fabric/data-science/data-agent-foundry-fabric-iq)). The older custom-tool integration is unsupported since 6 November 2026 | Preview |
-| Excel, ChatGPT, Claude | Analysts and users who live outside Power BI | Fabric IQ in Excel; Fabric IQ connectors query semantic models from ChatGPT or Claude ([Book of News](https://news.microsoft.com/events/ignite/2026/book-of-news/)) | Preview |
+| Excel, ChatGPT | Analysts and users who live outside Power BI | Fabric IQ in Excel; the Fabric IQ connector queries semantic models from ChatGPT ([Book of News](https://news.microsoft.com/events/ignite/2026/book-of-news/)) | Preview |
 | Fabric apps | Governed business apps next to the data | Embedded conversational exploration of semantic models and data agents ([Book of News](https://news.microsoft.com/events/ignite/2026/book-of-news/)) | GA (Fabric apps) |
 | Custom apps and IDEs | Embedding answers in your own product or developer tools | Call the data agent's MCP endpoint with a Fabric token ([Learn](https://learn.microsoft.com/fabric/data-science/data-agent-mcp-server)); semantic models read-only through the Fabric IQ MCP server; ontology MCP server (preview) | No preview label (ontology MCP: preview) |
 
