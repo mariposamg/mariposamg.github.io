@@ -1,11 +1,11 @@
 ---
-title: "What Did 2026 Bring to Microsoft Fabric?"
-title_fr: "Fabric en 2026 : ce qui a vraiment changé, et ce qu'on aimerait avoir en 2027"
+title: "Fabric: What We'd Love in 2027, and What Really Changed in 2026"
+title_fr: "Fabric : ce qu'on aimerait avoir en 2027, et ce qui a vraiment changé en 2026"
 date: 2026-12-25 20:00:00 +0100
 categories: [Data Platform, AI]
 tags: [microsoft-fabric, onelake, real-time-intelligence, data-agent, finops, governance, year-in-review, francais]
-description: "2026 in Microsoft Fabric, month by month: data agents, OneLake security, Runtime 2.0, Business Events, and a capacity bill that can now go up on its own."
-description_fr: "2026 dans Microsoft Fabric, mois par mois : data agents, OneLake security, Runtime 2.0, Business Events, et une facture de capacité qui peut maintenant augmenter toute seule."
+description: "Five wishes for Microsoft Fabric in 2027, from rollback to data quality, then 2026 month by month: data agents, OneLake security, Runtime 2.0 and capacity overage."
+description_fr: "Cinq souhaits pour Microsoft Fabric en 2027, du rollback à la data quality, puis 2026 mois par mois : data agents, OneLake security, Runtime 2.0 et capacity overage."
 mermaid: false
 image:
   path: /assets/img/posts/fabric-2026-0-metro-en.png
@@ -24,11 +24,55 @@ image_fr:
 
 <div class="post-lang" lang="en" markdown="1">
 
-I reread a year of Microsoft Fabric release notes and drew them as a metro map: three lines, at most one milestone per line each month. It isn't a full list. I kept what changes a design decision, or a bill.
+I reread a year of Microsoft Fabric release notes, and I ended up with two lists: what really changed in 2026, and what is still missing. I'm starting with the second one, because that is where your plans for 2027 begin.
 
-The three lines meet in the two FabCon months, Atlanta in March and Barcelona in September. This post walks through the milestones that matter most, what is closing along the way, and what 2026 didn't bring. It follows the same idea as my [review of Copilot Studio and Microsoft Foundry](/posts/copilot-studio-microsoft-foundry-2026-review/).
+You will find five wishes first, each with the problem behind it. Then comes 2026 itself, drawn as a metro map: how Fabric works, the milestones that matter most, what is closing, and a small script to check who pays for your capacities. It follows the same idea as my [review of Copilot Studio and Microsoft Foundry](/posts/copilot-studio-microsoft-foundry-2026-review/).
 
-## How it works today: one lake, one capacity
+## What we'd love in 2027 {#wishes-2027}
+
+![Five problems and five wishes for 2027: evaluation as a release gate, a way back after a failed deployment, data quality rules in OneLake catalog, one security rule for every engine, an overage limit in money](/assets/img/posts/fabric-2026-9-wishes-en.png)
+
+This part is opinion. Each wish starts from a problem you can meet today.
+
+### Evaluation as a release gate
+
+A Fabric data agent answers business questions in plain words, straight from your data. You can promote one from test to production with a deployment pipeline, but nothing in it asks whether the answers are still right. The evaluation SDK is in preview, and connecting the two is your job.
+
+A simple rule would change a lot: below 90% right answers, no deployment. A wrong number would be stopped before a manager reads it. *The 2026 side: [data agents are GA, with limits](#data-agents).*
+
+### A way back when a deployment fails
+
+Fabric has [no one-click rollback](https://learn.microsoft.com/azure/well-architected/microsoft-fabric/operational-excellence#deploy-changes-safely). Even the new [deployment plans](https://learn.microsoft.com/fabric/cicd/deployment-plan/deployment-plan-overview), in preview, stop at the first failure and leave what is already deployed in place. You are left with half a release in production, on a Friday evening.
+
+One button to restore the last version that worked would make every release calmer. A first step is on the roadmap for the first quarter of 2027: [automatic rollback](https://www.fabric-gps.com/release/9185ea8e-342e-f111-88b4-000d3a376137), for Warehouse only.
+
+### Data quality rules in OneLake catalog
+
+Microsoft is retiring the data governance part of Purview, so OneLake catalog becomes the place to govern Fabric data. But Microsoft architects write that data quality workflows have [no one-to-one replacement today](https://techcommunity.microsoft.com/blog/analyticsonazure/from-purview-data-governance-to-the-fabric-onelake-catalog/4573422).
+
+It would be great to set a rule on a table, such as "no order without a customer", and see the result next to its name in the catalog. People would know whether to trust a table before they build on it. *The 2026 side: [what is closing, and when](#closing).*
+
+### One security rule for every engine, from day one
+
+OneLake security lets you define once who can see which tables, rows and columns. Then you discover that a SQL analytics endpoint, the SQL door to your lakehouse, ignores your roles until someone changes its mode.
+
+It would be great to have the same rule everywhere by default, plus a "view as this user" button to check it in ten seconds. Part of the way is announced: [dynamic and multi-table row-level security](https://www.fabric-gps.com/release/dd026247-931f-f011-998a-0022480939f0) is on the roadmap as a preview for the first quarter of 2027. *The 2026 side: [security moves into the lake](#onelake-security).*
+
+### An overage limit in money, with a name on it
+
+Since September, a Fabric capacity can go past its limit instead of refusing requests, and bill the excess at three times the normal rate. This is capacity overage, and it is on by default on new F capacities. You cap it in CU hours, the compute unit of Fabric, while finance thinks in euros or dollars.
+
+When the bill arrives, the [Chargeback app](https://learn.microsoft.com/fabric/enterprise/chargeback-app) splits usage by workspace, but I found no view that splits the overage itself. A limit in currency, an owner field and one line per workspace would turn a surprise into a budget. *The 2026 side: [the bill can now go up on its own](#overage), and [a script to find capacities without an owner](#owner).*
+
+### Is any of this announced?
+
+Apart from the row-level security and Warehouse items, I didn't find these on the public [Fabric roadmap](https://roadmap.fabric.microsoft.com/) in December 2026. Roadmap dates can move, so check before you plan around them.
+
+## What really changed in 2026 {#changed-2026}
+
+Now the year itself, the one on the metro map at the top of this page: three lines, at most one milestone per line each month. It isn't a full list. I kept what changes a design decision, or a bill. The three lines meet in the two FabCon months, Atlanta in March and Barcelona in September.
+
+### How it works today: one lake, one capacity
 
 ![How Fabric works: several engines share one copy of the data in OneLake and one capacity, with bursting, smoothing and throttling](/assets/img/posts/fabric-2026-1-basics-en.png)
 
@@ -44,7 +88,7 @@ First, the baseline, so everyone starts from the same place.
 
 Keep that last point in mind. September changed it.
 
-## The year, month by month
+### The year, month by month
 
 | Month | Data | Real-Time | AI agents |
 |---|---|---|---|
@@ -62,7 +106,7 @@ Keep that last point in mind. September changed it.
 
 An empty cell means I didn't pick anything, not that nothing shipped. Statuses are those at release, from [What's new in Microsoft Fabric](https://learn.microsoft.com/fabric/fundamentals/whats-new) and the Fabric blog.
 
-## March: data agents, my milestone of the year
+### March: data agents, my milestone of the year {#data-agents}
 
 ![Fabric data agents: what they do for you, and the limits to design around](/assets/img/posts/fabric-2026-2-data-agents-en.png)
 
@@ -79,7 +123,7 @@ The limits deserve as much attention:
 
 **My default:** no data agent in production without a set of questions and validated answers. I described how in [ground truth and release gates](/posts/fabric-data-agent-evaluation-ground-truth/).
 
-## March and August: the data line gets simpler, then asks for a migration
+### March and August: the data line gets simpler, then asks for a migration
 
 ![Materialized lake views: what decides the refresh mode. Runtime 2.0: what changes and what breaks](/assets/img/posts/fabric-2026-3-data-en.png)
 
@@ -95,7 +139,7 @@ One setting decides the cost. The refresh can be incremental only if the Delta c
 
 *Trade-off:* upgrading a table's Delta protocol generally can't be undone, and other engines or older runtimes may no longer read it. Test on a copy.
 
-## May: security moves into the lake
+### May: security moves into the lake {#onelake-security}
 
 ![OneLake security: who is restricted by a role, who isn't, and the DefaultReader trap](/assets/img/posts/fabric-2026-4-security-en.png)
 
@@ -109,7 +153,7 @@ Three traps, all easy to miss:
 
 **My default:** test with a real Viewer account, never with your own, and once per engine your users have.
 
-## August and September: from signals to decisions
+### August and September: from signals to decisions
 
 ![Telemetry versus business event: what each one is, an example, and where it goes](/assets/img/posts/fabric-2026-5-events-en.png)
 
@@ -121,7 +165,7 @@ Each event follows a schema kept in a registry, which works as a contract betwee
 
 *Trade-off:* a contract means someone has to maintain it. Start with three events that already trigger a phone call today. And check your regions: the consumer must be in the same one as the event schema set.
 
-## September: the bill can now go up on its own
+### September: the bill can now go up on its own {#overage}
 
 ![Capacity overage on an F64: 307 dollars a day normally, up to 230 dollars more at the default threshold](/assets/img/posts/fabric-2026-6-overage-en.png)
 
@@ -143,7 +187,7 @@ It isn't a bad feature. A rejected report on closing day can cost far more than 
 
 **My default:** on in production with a named owner and an alert (email notifications are still in preview), off in development. Keep the threshold under one third: at three times the price, a third of a day costs as much as a whole one, and the next SKU up gives you twice the compute for that money.
 
-## What is closing along the way
+### What is closing along the way {#closing}
 
 ![What closes: Runtime 1.3, standalone Power BI Copilot, embedded ODBC drivers, Purview data governance, Dataflow Gen1](/assets/img/posts/fabric-2026-7-closed-en.png)
 
@@ -157,7 +201,7 @@ These dates don't make headlines. They are the ones that break things.
 
 Runtime 1.3 is the one I'd plan first. Three months is short if you have custom JARs.
 
-## What 2026 didn't bring: someone who owns the bill
+### What 2026 didn't bring: someone who owns the bill {#owner}
 
 ![Four steps: list your capacities, compute the worst day, name an owner, block what has none](/assets/img/posts/fabric-2026-8-owner-en.png)
 
@@ -218,24 +262,6 @@ Two problems in four lines. The proof of concept has overage on, and nobody owns
 
 I ran this script locally on the sample above. It doesn't call Fabric: you fill in the list yourself, from the capacity settings in the admin portal. Replace the rate with the one for your region and currency.
 
-## What would be great in 2027
-
-![Five problems and five wishes for 2027: evaluation as a release gate, a way back after a failed deployment, data quality rules in OneLake catalog, one security rule for every engine, an overage limit in money](/assets/img/posts/fabric-2026-9-wishes-en.png)
-
-This part is opinion. Each wish starts from a problem you can meet today.
-
-**Evaluation as a release gate.** You can promote a data agent from test to production with a deployment pipeline, but nothing in it asks whether the answers are still right. The evaluation SDK is in preview, and connecting the two is your job. A simple rule would change a lot: below 90% right answers, no deployment. A wrong number would be stopped before a manager reads it.
-
-**A way back when a deployment fails.** Fabric has [no one-click rollback](https://learn.microsoft.com/azure/well-architected/microsoft-fabric/operational-excellence#deploy-changes-safely). Even the new [deployment plans](https://learn.microsoft.com/fabric/cicd/deployment-plan/deployment-plan-overview), in preview, stop at the first failure and leave what is already deployed in place. You are left with half a release in production, on a Friday evening. One button to restore the last version that worked would make every release calmer. A first step is on the roadmap for the first quarter of 2027: [automatic rollback](https://www.fabric-gps.com/release/9185ea8e-342e-f111-88b4-000d3a376137), for Warehouse only.
-
-**Data quality rules in OneLake catalog.** With Purview data governance retiring, the catalog becomes the place to govern Fabric data. But Microsoft architects write that data quality workflows have [no one-to-one replacement today](https://techcommunity.microsoft.com/blog/analyticsonazure/from-purview-data-governance-to-the-fabric-onelake-catalog/4573422). It would be great to set a rule on a table, such as "no order without a customer", and see the result next to its name in the catalog. People would know whether to trust a table before they build on it.
-
-**One security rule, for every engine, from day one.** You define a role in OneLake, then discover that a SQL analytics endpoint ignores it until someone changes its mode. It would be great to have the same rule everywhere by default, plus a "view as this user" button to check it in ten seconds. Part of the way is announced: [dynamic and multi-table row-level security](https://www.fabric-gps.com/release/dd026247-931f-f011-998a-0022480939f0) is on the roadmap as a preview for the first quarter of 2027.
-
-**An overage limit in money, with a name on it.** The threshold is set in CU hours, and finance thinks in euros or dollars. When the bill arrives, the [Chargeback app](https://learn.microsoft.com/fabric/enterprise/chargeback-app) splits usage by workspace, but I found no view that splits the overage itself. A limit in currency, an owner field and one line per workspace would turn a surprise into a budget. The script above could then retire.
-
-Apart from the row-level security and Warehouse items, I didn't find these on the public [Fabric roadmap](https://roadmap.fabric.microsoft.com/) in December 2026. Roadmap dates can move, so check before you plan around them.
-
 ## Pitfalls
 
 - **Reading "GA" too broadly.** Data agents are GA; their evaluation SDK isn't. Materialized lake views are GA; writing them in PySpark is still in preview.
@@ -259,11 +285,55 @@ Apart from the row-level security and Warehouse items, I didn't find these on th
 
 <div class="post-lang" lang="fr" markdown="1">
 
-J'ai relu un an de release notes de Microsoft Fabric et j'en ai fait un plan de métro : trois lignes, avec un seul jalon par ligne et par mois. La liste n'est donc pas exhaustive. J'ai retenu ce qui a un impact sur vos choix d'architecture, ou sur votre facture.
+J'ai relu un an de release notes de Microsoft Fabric, et j'en ai tiré deux listes : ce qui a vraiment changé en 2026, et ce qui manque encore. Je commence par la seconde, car c'est elle qui compte pour préparer 2027.
 
-Les trois lignes se croisent deux fois, pendant les FabCon d'Atlanta en mars et de Barcelone en septembre. Je reviens ici sur les jalons les plus importants, sur ce qui s'arrête bientôt et sur ce qui manque encore. C'est le pendant de mon [bilan 2026 de Copilot Studio et Microsoft Foundry](/posts/copilot-studio-microsoft-foundry-2026-review/?lang=fr).
+Vous trouverez donc d'abord cinq souhaits, avec le problème concret derrière chacun. Ensuite, je reviens sur 2026 sous la forme d'un plan de métro : le fonctionnement de Fabric, les jalons les plus importants, ce qui s'arrête bientôt, et un petit script pour vérifier qui paie vos capacités. C'est le pendant de mon [bilan 2026 de Copilot Studio et Microsoft Foundry](/posts/copilot-studio-microsoft-foundry-2026-review/?lang=fr).
 
-## Comment ça fonctionne aujourd'hui : un seul OneLake, une seule capacité
+## Ce qu'on aimerait avoir en 2027 {#souhaits-2027}
+
+![Cinq problèmes et cinq souhaits pour 2027 : l'évaluation comme release gate, un vrai rollback, des règles de data quality dans OneLake catalog, une seule règle de sécurité pour tous les moteurs, une limite d'overage en euros](/assets/img/posts/fabric-2026-9-wishes-fr.png)
+
+Ici, je donne mon avis. Chaque souhait part d'un problème que vous pouvez rencontrer dès aujourd'hui.
+
+### L'évaluation comme release gate
+
+Un Fabric data agent répond aux questions des métiers en langage naturel, directement à partir de vos données. Un deployment pipeline le fait passer de test en production sans jamais vérifier que ses réponses sont toujours bonnes. L'evaluation SDK existe, en preview, mais c'est à vous de le brancher sur le pipeline.
+
+Une règle simple suffirait : moins de 90 % de bonnes réponses, pas de déploiement. Un chiffre faux serait bloqué avant d'arriver sous les yeux d'un manager. *Côté 2026 : [les data agents en GA, et leurs limites](#data-agents-fr).*
+
+### Un vrai rollback quand un déploiement échoue
+
+Fabric [ne propose pas de rollback en un clic](https://learn.microsoft.com/azure/well-architected/microsoft-fabric/operational-excellence#deploy-changes-safely). Même les nouveaux [deployment plans](https://learn.microsoft.com/fabric/cicd/deployment-plan/deployment-plan-overview), en preview, s'arrêtent à la première erreur sans annuler ce qui est déjà déployé. Résultat : une release à moitié passée en production, un vendredi soir.
+
+Avec un bouton pour revenir à la dernière version stable, on déploierait plus sereinement. La roadmap prévoit un premier pas au premier trimestre 2027, avec un [rollback automatique](https://www.fabric-gps.com/release/9185ea8e-342e-f111-88b4-000d3a376137), mais uniquement pour Warehouse.
+
+### Des règles de data quality dans OneLake catalog
+
+Microsoft arrête la partie data governance de Purview, et c'est OneLake catalog qui prend le relais pour gouverner les données de Fabric. Or, de l'aveu même d'architectes Microsoft, les workflows de data quality n'y ont [pas encore d'équivalent direct](https://techcommunity.microsoft.com/blog/analyticsonazure/from-purview-data-governance-to-the-fabric-onelake-catalog/4573422).
+
+L'idéal serait de définir une règle sur une table, par exemple « pas de commande sans client », et d'afficher le résultat dans le catalog, à côté du nom de la table. On saurait tout de suite si on peut s'appuyer dessus. *Côté 2026 : [ce qui s'arrête, et quand](#fin-de-support-fr).*
+
+### Une seule règle de sécurité pour tous les moteurs, dès le départ
+
+Avec OneLake security, vous définissez une seule fois qui a accès à quelles tables, lignes et colonnes. Puis vous découvrez que le SQL analytics endpoint, qui permet d'interroger votre lakehouse en SQL, ignore vos rôles tant que personne n'a changé son mode.
+
+Il faudrait que la même règle s'applique partout par défaut, avec un bouton « view as » pour vérifier en dix secondes ce que voit un utilisateur. Une partie arrive : la [row-level security dynamique et multi-table](https://www.fabric-gps.com/release/dd026247-931f-f011-998a-0022480939f0) est annoncée en preview au premier trimestre 2027. *Côté 2026 : [la sécurité se définit dans OneLake](#onelake-security-fr).*
+
+### Une limite d'overage en euros, avec un owner
+
+Depuis septembre, une capacité Fabric peut dépasser sa limite au lieu de rejeter les requêtes, et le dépassement est facturé trois fois le tarif normal. C'est le capacity overage, activé par défaut sur toute nouvelle capacité F. Son plafond se règle en CU-heures, l'unité de calcul de Fabric, alors que la finance raisonne en euros ou en dollars.
+
+Et quand la facture arrive, la [Chargeback app](https://learn.microsoft.com/fabric/enterprise/chargeback-app) ventile bien la consommation par workspace, mais je n'ai trouvé aucune vue qui ventile l'overage lui-même. Un plafond en euros, un champ owner et le détail par workspace : la mauvaise surprise deviendrait une ligne de budget. *Côté 2026 : [une facture qui peut augmenter toute seule](#overage-fr), et [un script pour repérer les capacités sans owner](#owner-fr).*
+
+### Est-ce que c'est annoncé ?
+
+À part la row-level security et le rollback de Warehouse, je n'ai rien trouvé de tout cela sur la [roadmap publique de Fabric](https://roadmap.fabric.microsoft.com/) en décembre 2026. Les dates peuvent bouger, donc vérifiez-les avant de vous organiser autour.
+
+## Ce qui a vraiment changé en 2026 {#bilan-2026}
+
+Place à l'année 2026, celle du plan de métro en haut de page : trois lignes, avec un seul jalon par ligne et par mois. La liste n'est pas exhaustive. J'ai retenu ce qui a un impact sur vos choix d'architecture, ou sur votre facture. Les trois lignes se croisent deux fois, pendant les FabCon d'Atlanta en mars et de Barcelone en septembre.
+
+### Comment ça fonctionne aujourd'hui : un seul OneLake, une seule capacité
 
 ![Le fonctionnement de Fabric : plusieurs moteurs partagent les mêmes données dans OneLake et la même capacité, avec bursting, smoothing et throttling](/assets/img/posts/fabric-2026-1-basics-fr.png)
 
@@ -279,7 +349,7 @@ Quelques bases d'abord, pour que tout le monde parte du même niveau.
 
 Retenez bien ce dernier point, car il a changé en septembre.
 
-## L'année, mois par mois
+### L'année, mois par mois
 
 | Mois | Data | Real-Time | Agents IA |
 |---|---|---|---|
@@ -297,7 +367,7 @@ Retenez bien ce dernier point, car il a changé en septembre.
 
 Une case vide veut dire que je n'ai rien retenu ce mois-là, pas qu'il n'y a eu aucune release. Le statut indiqué, preview ou GA (general availability), est celui du jour de la sortie, d'après [What's new in Microsoft Fabric](https://learn.microsoft.com/fabric/fundamentals/whats-new) et le blog Fabric.
 
-## Mars : les data agents, mon jalon de l'année
+### Mars : les data agents, mon jalon de l'année {#data-agents-fr}
 
 ![Fabric data agents : ce qu'ils savent faire, et les limites à connaître avant de se lancer](/assets/img/posts/fabric-2026-2-data-agents-fr.png)
 
@@ -314,7 +384,7 @@ Il faut aussi connaître les limites :
 
 **Ma règle par défaut :** pas de data agent en production sans un ground truth, c'est-à-dire un jeu de questions et de réponses validées par le métier. J'explique comment le construire dans [cet article sur le ground truth et les release gates](/posts/fabric-data-agent-evaluation-ground-truth/) (en anglais).
 
-## Mars et août : moins de code à maintenir, mais une migration à prévoir
+### Mars et août : moins de code à maintenir, mais une migration à prévoir
 
 ![Materialized lake views : ce qui détermine le mode de refresh. Runtime 2.0 : ce qui change et ce qui casse](/assets/img/posts/fabric-2026-3-data-fr.png)
 
@@ -330,7 +400,7 @@ Côté coût, tout se joue sur un paramètre : le refresh ne peut être incréme
 
 *Point d'attention :* l'upgrade du protocole Delta d'une table est en général irréversible, et la table peut devenir illisible pour d'autres moteurs ou pour d'anciens runtimes. Testez d'abord sur une copie.
 
-## Mai : la sécurité se définit dans OneLake
+### Mai : la sécurité se définit dans OneLake {#onelake-security-fr}
 
 ![OneLake security : quels utilisateurs un rôle limite vraiment, et le piège DefaultReader](/assets/img/posts/fabric-2026-4-security-fr.png)
 
@@ -344,7 +414,7 @@ Trois pièges à connaître :
 
 **Ma règle par défaut :** toujours tester avec un vrai compte Viewer, jamais avec le sien, et sur chacun des moteurs utilisés par vos équipes.
 
-## Août et septembre : du signal à la décision
+### Août et septembre : du signal à la décision
 
 ![Télémétrie et business event : la définition, un exemple et la destination](/assets/img/posts/fabric-2026-5-events-fr.png)
 
@@ -356,7 +426,7 @@ Chaque event respecte un schéma enregistré dans un registry. Ce schéma sert d
 
 *Point d'attention :* un contrat, ça se maintient. Commencez par trois events, ceux pour lesquels quelqu'un décroche déjà son téléphone aujourd'hui. Vérifiez aussi vos régions : le consumer doit être dans la même région que l'event schema set.
 
-## Septembre : votre facture peut maintenant augmenter toute seule
+### Septembre : votre facture peut maintenant augmenter toute seule {#overage-fr}
 
 ![Capacity overage sur une F64 : 307 dollars par jour en temps normal, jusqu'à 230 dollars de plus avec le seuil par défaut](/assets/img/posts/fabric-2026-6-overage-fr.png)
 
@@ -378,7 +448,7 @@ Je ne dis pas que l'overage est une mauvaise idée. Un rapport bloqué un jour d
 
 **Ma règle par défaut :** en production, overage activé avec un owner identifié et une alerte (les notifications par e-mail sont encore en preview). En développement, overage désactivé. Et un seuil toujours sous les 33 % : comme l'overage coûte trois fois plus cher, un tiers de journée en overage revient au prix d'une journée complète. À ce prix-là, autant passer au SKU supérieur, qui double votre capacité.
 
-## Ce qui s'arrête bientôt
+### Ce qui s'arrête bientôt {#fin-de-support-fr}
 
 ![Ce qui s'arrête : Runtime 1.3, standalone Copilot de Power BI, drivers ODBC intégrés, data governance de Purview, Dataflow Gen1](/assets/img/posts/fabric-2026-7-closed-fr.png)
 
@@ -392,7 +462,7 @@ On parle peu de ces dates, alors que ce sont elles qui risquent de casser vos pr
 
 À votre place, je commencerais par Runtime 1.3. Si vous avez des JAR custom, trois mois passent vite.
 
-## Ce qui manque encore : un owner pour la facture
+### Ce qui manque encore : un owner pour la facture {#owner-fr}
 
 ![Quatre étapes : lister les capacités, calculer la pire journée, désigner un owner, bloquer les capacités sans owner](/assets/img/posts/fabric-2026-8-owner-fr.png)
 
@@ -452,24 +522,6 @@ marketing-prod  F16    76.80 + up to 115.20 USD/day  WORST DAY ABOVE NEXT SKU
 Quatre capacités, deux problèmes. Le POC a l'overage activé, mais pas d'owner. Et la capacité marketing a un seuil à 50 % : sur sa pire journée, elle coûte plus cher qu'une F32.
 
 J'ai testé ce script en local avec l'exemple ci-dessus. Il ne se connecte pas à Fabric : à vous de remplir le fichier à partir des paramètres de capacité de l'admin portal, puis d'adapter le tarif à votre région et à votre devise.
-
-## Ce qu'on aimerait avoir en 2027
-
-![Cinq problèmes et cinq souhaits pour 2027 : l'évaluation comme release gate, un vrai rollback, des règles de data quality dans OneLake catalog, une seule règle de sécurité pour tous les moteurs, une limite d'overage en euros](/assets/img/posts/fabric-2026-9-wishes-fr.png)
-
-Ici, je donne mon avis. Chaque souhait part d'un problème que vous pouvez rencontrer dès aujourd'hui.
-
-**L'évaluation comme release gate.** Un deployment pipeline fait passer votre data agent de test en production sans jamais vérifier que ses réponses sont toujours bonnes. L'evaluation SDK existe, en preview, mais c'est à vous de le brancher sur le pipeline. Une règle simple suffirait : moins de 90 % de bonnes réponses, pas de déploiement. Un chiffre faux serait bloqué avant d'arriver sous les yeux d'un manager.
-
-**Un vrai rollback quand un déploiement échoue.** Fabric [ne propose pas de rollback en un clic](https://learn.microsoft.com/azure/well-architected/microsoft-fabric/operational-excellence#deploy-changes-safely). Même les nouveaux [deployment plans](https://learn.microsoft.com/fabric/cicd/deployment-plan/deployment-plan-overview), en preview, s'arrêtent à la première erreur sans annuler ce qui est déjà déployé. Résultat : une release à moitié passée en production, un vendredi soir. Avec un bouton pour revenir à la dernière version stable, on déploierait plus sereinement. La roadmap prévoit un premier pas au premier trimestre 2027, avec un [rollback automatique](https://www.fabric-gps.com/release/9185ea8e-342e-f111-88b4-000d3a376137), mais uniquement pour Warehouse.
-
-**Des règles de data quality dans OneLake catalog.** Avec la fin de la data governance dans Purview, c'est OneLake catalog qui prend le relais pour gouverner les données de Fabric. Or, de l'aveu même d'architectes Microsoft, les workflows de data quality n'y ont [pas encore d'équivalent direct](https://techcommunity.microsoft.com/blog/analyticsonazure/from-purview-data-governance-to-the-fabric-onelake-catalog/4573422). L'idéal serait de définir une règle sur une table, par exemple « pas de commande sans client », et d'afficher le résultat dans le catalog, à côté du nom de la table. On saurait tout de suite si on peut s'appuyer dessus.
-
-**Une seule règle de sécurité pour tous les moteurs, dès le départ.** Vous créez un rôle dans OneLake, puis vous découvrez que le SQL analytics endpoint l'ignore tant que personne n'a changé son mode. Il faudrait que la même règle s'applique partout par défaut, avec un bouton « view as » pour vérifier en dix secondes ce que voit un utilisateur. Une partie arrive : la [row-level security dynamique et multi-table](https://www.fabric-gps.com/release/dd026247-931f-f011-998a-0022480939f0) est annoncée en preview au premier trimestre 2027.
-
-**Une limite d'overage en euros, avec un owner.** Le seuil se règle en CU-heures, alors que la finance raisonne en euros ou en dollars. Et quand la facture arrive, la [Chargeback app](https://learn.microsoft.com/fabric/enterprise/chargeback-app) ventile bien la consommation par workspace, mais je n'ai trouvé aucune vue qui ventile l'overage lui-même. Un plafond en euros, un champ owner et le détail par workspace : la mauvaise surprise deviendrait une ligne de budget. Et mon script ne servirait plus à rien, tant mieux.
-
-À part la row-level security et le rollback de Warehouse, je n'ai rien trouvé de tout cela sur la [roadmap publique de Fabric](https://roadmap.fabric.microsoft.com/) en décembre 2026. Les dates peuvent bouger, donc vérifiez-les avant de vous organiser autour.
 
 ## Les pièges à éviter
 
