@@ -1,6 +1,6 @@
 ---
 title: "What Did 2026 Bring to Copilot Studio and Microsoft Foundry?"
-title_fr: "Copilot Studio et Microsoft Foundry : que nous a apporté 2026 ?"
+title_fr: "Copilot Studio et Microsoft Foundry en 2026 : ce qui a vraiment changé"
 date: 2026-12-25 18:00:00 +0100
 categories: [AI, Architecture]
 tags: [copilot-studio, microsoft-foundry, agentic-ai, ai-evaluation, governance, year-in-review, francais]
