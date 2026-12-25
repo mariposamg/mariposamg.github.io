@@ -145,13 +145,14 @@ It isn't a bad feature. A rejected report on closing day can cost far more than 
 
 ## What is closing along the way
 
-![What closes: Runtime 1.3, standalone Power BI Copilot, embedded ODBC drivers, Dataflow Gen1](/assets/img/posts/fabric-2026-7-closed-en.png)
+![What closes: Runtime 1.3, standalone Power BI Copilot, embedded ODBC drivers, Purview data governance, Dataflow Gen1](/assets/img/posts/fabric-2026-7-closed-en.png)
 
 These dates don't make headlines. They are the ones that break things.
 
 - **15 Jan 2027:** the [standalone Copilot in Power BI](https://learn.microsoft.com/fabric/iq/connectors/copilot-power-bi-fabric) retires. *Move to:* Microsoft Copilot. The Copilot pane inside reports stays.
 - **March 2027:** [Runtime 1.3](https://learn.microsoft.com/fabric/data-engineering/lifecycle) reaches the end of its long-term support. *Move to:* Runtime 2.0. After that, jobs on 1.3 can't run.
 - **Early 2027, planned:** [embedded ODBC drivers](https://learn.microsoft.com/power-query/transition-to-adbc) leave the service, then Power BI Desktop and the gateway by late Q2. *Move to:* ADBC, for Databricks, Snowflake and BigQuery among others.
+- **12 Nov 2027:** support ends for [Microsoft Purview data governance](https://learn.microsoft.com/partner-center/announcements/2026-november#update-on-the-microsoft-data-governance-strategy), including Unified Catalog and Data Map. *Move to:* OneLake catalog. Purview data security and compliance continue.
 - **No end date:** Dataflow Gen1 is legacy. It still works, without new investment. *Good to know:* the upgrade wizard to Gen2 works in place and can't be undone, so keep a copy.
 
 Runtime 1.3 is the one I'd plan first. Three months is short if you have custom JARs.
@@ -219,17 +220,21 @@ I ran this script locally on the sample above. It doesn't call Fabric: you fill 
 
 ## What would be great in 2027
 
-![Three problems and three wishes for 2027: evaluation as a release gate, one security rule for every engine, an overage limit in money](/assets/img/posts/fabric-2026-9-wishes-en.png)
+![Five problems and five wishes for 2027: evaluation as a release gate, a way back after a failed deployment, data quality rules in OneLake catalog, one security rule for every engine, an overage limit in money](/assets/img/posts/fabric-2026-9-wishes-en.png)
 
 This part is opinion. Each wish starts from a problem you can meet today.
 
 **Evaluation as a release gate.** You can promote a data agent from test to production with a deployment pipeline, but nothing in it asks whether the answers are still right. The evaluation SDK is in preview, and connecting the two is your job. A simple rule would change a lot: below 90% right answers, no deployment. A wrong number would be stopped before a manager reads it.
 
+**A way back when a deployment fails.** Fabric has [no one-click rollback](https://learn.microsoft.com/azure/well-architected/microsoft-fabric/operational-excellence#deploy-changes-safely). Even the new [deployment plans](https://learn.microsoft.com/fabric/cicd/deployment-plan/deployment-plan-overview), in preview, stop at the first failure and leave what is already deployed in place. You are left with half a release in production, on a Friday evening. One button to restore the last version that worked would make every release calmer. A first step is on the roadmap for the first quarter of 2027: [automatic rollback](https://www.fabric-gps.com/release/9185ea8e-342e-f111-88b4-000d3a376137), for Warehouse only.
+
+**Data quality rules in OneLake catalog.** With Purview data governance retiring, the catalog becomes the place to govern Fabric data. But Microsoft architects write that data quality workflows have [no one-to-one replacement today](https://techcommunity.microsoft.com/blog/analyticsonazure/from-purview-data-governance-to-the-fabric-onelake-catalog/4573422). It would be great to set a rule on a table, such as "no order without a customer", and see the result next to its name in the catalog. People would know whether to trust a table before they build on it.
+
 **One security rule, for every engine, from day one.** You define a role in OneLake, then discover that a SQL analytics endpoint ignores it until someone changes its mode. It would be great to have the same rule everywhere by default, plus a "view as this user" button to check it in ten seconds. Part of the way is announced: [dynamic and multi-table row-level security](https://www.fabric-gps.com/release/dd026247-931f-f011-998a-0022480939f0) is on the roadmap as a preview for the first quarter of 2027.
 
 **An overage limit in money, with a name on it.** The threshold is set in CU hours, and finance thinks in euros or dollars. When the bill arrives, the [Chargeback app](https://learn.microsoft.com/fabric/enterprise/chargeback-app) splits usage by workspace, but I found no view that splits the overage itself. A limit in currency, an owner field and one line per workspace would turn a surprise into a budget. The script above could then retire.
 
-Apart from that row-level security item, I didn't find these on the public [Fabric roadmap](https://roadmap.fabric.microsoft.com/) in December 2026. Roadmap dates can move, so check before you plan around them.
+Apart from the row-level security and Warehouse items, I didn't find these on the public [Fabric roadmap](https://roadmap.fabric.microsoft.com/) in December 2026. Roadmap dates can move, so check before you plan around them.
 
 ## Pitfalls
 
@@ -375,13 +380,14 @@ Ce n'est pas une mauvaise fonctionnalité. Un rapport refusé un jour de clôtur
 
 ## Ce qui ferme en chemin
 
-![Ce qui ferme : Runtime 1.3, Copilot autonome de Power BI, drivers ODBC intégrés, Dataflow Gen1](/assets/img/posts/fabric-2026-7-closed-fr.png)
+![Ce qui ferme : Runtime 1.3, Copilot autonome de Power BI, drivers ODBC intégrés, gouvernance des données de Purview, Dataflow Gen1](/assets/img/posts/fabric-2026-7-closed-fr.png)
 
 Ces dates ne font pas les gros titres. Ce sont pourtant elles qui cassent des choses.
 
 - **15 janv. 2027 :** le [Copilot autonome de Power BI](https://learn.microsoft.com/fabric/iq/connectors/copilot-power-bi-fabric) (standalone) s'arrête. *Alternative :* Microsoft Copilot. Le volet Copilot dans les rapports reste.
 - **Mars 2027 :** [Runtime 1.3](https://learn.microsoft.com/fabric/data-engineering/lifecycle) arrive à la fin de son support long terme. *Alternative :* Runtime 2.0. Ensuite, les jobs sur 1.3 ne peuvent plus s'exécuter.
 - **Début 2027, prévu :** les [drivers ODBC intégrés](https://learn.microsoft.com/power-query/transition-to-adbc) quittent le service, puis Power BI Desktop et la gateway d'ici la fin du deuxième trimestre. *Alternative :* ADBC, notamment pour Databricks, Snowflake et BigQuery.
+- **12 nov. 2027 :** fin du support de la [gouvernance des données de Microsoft Purview](https://learn.microsoft.com/partner-center/announcements/2026-november#update-on-the-microsoft-data-governance-strategy), dont Unified Catalog et Data Map. *Alternative :* OneLake catalog. La sécurité des données et la conformité de Purview continuent.
 - **Sans date de fin :** Dataflow Gen1 est legacy. Il fonctionne toujours, sans nouvel investissement. *Bon à savoir :* l'assistant de mise à niveau vers Gen2 travaille sur place et sans retour possible, donc gardez une copie.
 
 Runtime 1.3 est celui que je planifierais en premier. Trois mois, c'est court si vous avez des JAR sur mesure.
@@ -449,17 +455,21 @@ J'ai exécuté ce script en local sur l'exemple ci-dessus. Il n'appelle pas Fabr
 
 ## Ce qui serait vraiment bien en 2027
 
-![Trois problèmes et trois souhaits pour 2027 : l'évaluation comme condition de livraison, une seule règle de sécurité pour tous les moteurs, une limite d'overage en argent](/assets/img/posts/fabric-2026-9-wishes-fr.png)
+![Cinq problèmes et cinq souhaits pour 2027 : l'évaluation comme condition de livraison, un retour arrière après un déploiement raté, des règles de qualité dans OneLake catalog, une seule règle de sécurité pour tous les moteurs, une limite d'overage en argent](/assets/img/posts/fabric-2026-9-wishes-fr.png)
 
 Cette partie est une opinion. Chaque souhait part d'un problème que vous pouvez rencontrer aujourd'hui.
 
 **L'évaluation comme condition de livraison.** Vous pouvez faire passer un data agent du test à la production avec un deployment pipeline, mais rien n'y demande si les réponses sont toujours justes. Le SDK d'évaluation est en preview, et c'est à vous de relier les deux. Une règle simple changerait beaucoup de choses : sous 90 % de bonnes réponses, pas de déploiement. Un chiffre faux serait arrêté avant qu'un manager ne le lise.
 
+**Un retour arrière quand un déploiement échoue.** Fabric n'a [pas de rollback en un clic](https://learn.microsoft.com/azure/well-architected/microsoft-fabric/operational-excellence#deploy-changes-safely). Même les nouveaux [deployment plans](https://learn.microsoft.com/fabric/cicd/deployment-plan/deployment-plan-overview), en preview, s'arrêtent à la première erreur et laissent en place ce qui est déjà déployé. Vous vous retrouvez avec une moitié de version en production, un vendredi soir. Un bouton pour revenir à la dernière version qui marchait rendrait chaque livraison plus sereine. Un premier pas est sur la roadmap pour le premier trimestre 2027 : un [rollback automatique](https://www.fabric-gps.com/release/9185ea8e-342e-f111-88b4-000d3a376137), pour Warehouse uniquement.
+
+**Des règles de qualité des données dans OneLake catalog.** Avec l'arrêt de la gouvernance des données de Purview, le catalogue devient l'endroit où gouverner les données de Fabric. Mais des architectes Microsoft écrivent que les workflows de qualité des données n'y ont [pas d'équivalent direct aujourd'hui](https://techcommunity.microsoft.com/blog/analyticsonazure/from-purview-data-governance-to-the-fabric-onelake-catalog/4573422). Ce serait vraiment bien de poser une règle sur une table, par exemple « pas de commande sans client », et de voir le résultat à côté de son nom dans le catalogue. Chacun saurait s'il peut se fier à une table avant de construire dessus.
+
 **Une seule règle de sécurité, pour tous les moteurs, dès le premier jour.** Vous définissez un rôle dans OneLake, puis vous découvrez qu'un SQL analytics endpoint l'ignore tant que personne n'a changé son mode. Ce serait vraiment bien d'avoir la même règle partout par défaut, avec un bouton « voir comme cet utilisateur » pour la vérifier en dix secondes. Une partie du chemin est annoncée : la [sécurité dynamique et multi-table au niveau des lignes](https://www.fabric-gps.com/release/dd026247-931f-f011-998a-0022480939f0) est sur la roadmap, en preview, pour le premier trimestre 2027.
 
 **Une limite d'overage en argent, avec un nom en face.** Le seuil se règle en CU-heures, alors que la finance raisonne en euros ou en dollars. Quand la facture arrive, la [Chargeback app](https://learn.microsoft.com/fabric/enterprise/chargeback-app) répartit l'usage par workspace, mais je n'ai pas trouvé de vue qui répartit l'overage lui-même. Une limite en devise, un champ « responsable » et une ligne par workspace transformeraient une surprise en budget. Le script ci-dessus pourrait alors prendre sa retraite.
 
-En dehors de cette sécurité au niveau des lignes, je n'ai pas trouvé ces sujets sur la [roadmap publique de Fabric](https://roadmap.fabric.microsoft.com/) en décembre 2026. Les dates d'une roadmap peuvent bouger : vérifiez avant de planifier.
+En dehors de la sécurité au niveau des lignes et du rollback de Warehouse, je n'ai pas trouvé ces sujets sur la [roadmap publique de Fabric](https://roadmap.fabric.microsoft.com/) en décembre 2026. Les dates d'une roadmap peuvent bouger : vérifiez avant de planifier.
 
 ## Les pièges
 
