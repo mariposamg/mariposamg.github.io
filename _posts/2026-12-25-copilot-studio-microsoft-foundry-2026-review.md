@@ -62,6 +62,8 @@ An empty cell means I didn't pick anything, not that nothing shipped. Statuses a
 
 Foundry [announced it on 16 March](https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/generally-available-evaluations-monitoring-and-tracing-in/ba-p/4502760), Copilot Studio [on 31 March](https://techcommunity.microsoft.com/blog/copilot-studio-blog/agent-evaluation-in-microsoft-copilot-studio-is-now-generally-available/4507392). Before that, "we tested it" often meant that someone had asked ten questions in a chat window.
 
+On the same day, the new [Foundry Agent Service](https://devblogs.microsoft.com/foundry/foundry-agent-service-ga/) went GA, now built on the Responses API. It's the base that almost everything on the Foundry line runs on: prompt agents from March, hosted agents from July.
+
 There is a trap, though. In Copilot Studio, every test set starts with a method called [Answer quality](https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-overview). It checks that a response is relevant, grounded, complete, and that the agent tried to answer. **It doesn't ask you for the expected answer.**
 
 So an agent can get a good grade with a wrong number, as long as the number comes from a retrieved document. Last year's price list is grounded too.
@@ -106,6 +108,10 @@ Copilot Studio opened the Microsoft Copilot harness in preview in June. In Octob
 
 It suits long work: several steps, large files, results to check along the way. The standard harness stays the better fit for short, high-volume conversations. Microsoft's own [guidance](https://learn.microsoft.com/microsoft-copilot-studio/guidance/choose-harness) says a more capable harness can overwork a simple problem, with more credits and more latency for the same result.
 
+*Watch out:* since October, [Work IQ](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq) is GA and added by default to every new agent on the Copilot harness. It connects the agent to Outlook mail, calendar, Teams, SharePoint and OneDrive, and **write operations are on by default**, within your organization's permissions and policies. Before you publish, keep only the workloads the agent needs.
+
+In November, a third harness went GA: the [Customer Conversation harness](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/overview-customer-conversation), for customer service over voice and chat. Specialized sub-agents each handle a topic and can pass the conversation to a person. If your agent talks to customers, on a website or by phone, look at this one first.
+
 **My default:** don't migrate an agent that works. Rebuild one on the new harness when the task has outgrown it, and compare both on the same test set. In Foundry you choose the harness when you create the agent, so plan a new agent, not a switch.
 
 ## November: open models on dedicated GPUs, without the infrastructure
@@ -132,11 +138,15 @@ An order of magnitude: one H100 costs $7.91 an hour on a Global deployment (Azur
 
 Year-in-review posts rarely list these. They are the ones that break things.
 
+- **26 Aug 2026:** The Azure OpenAI [Assistants API](https://learn.microsoft.com/azure/foundry/how-to/navigate-from-classic) and the `azure-ai-inference` package. *Move to:* [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/migrate) for the agents, and the `openai` package for model calls.
 - **15 Oct 2026:** Foundry [stored completions](https://learn.microsoft.com/azure/foundry-classic/openai/how-to/stored-completions-retirement). *Move to:* Responses API and agent traces.
 - **23 Oct 2026:** New [WhatsApp connections](https://learn.microsoft.com/microsoft-copilot-studio/publication-add-bot-to-whatsapp) through Azure Communication Services in Copilot Studio. *Good to know:* agents already connected keep working.
 - **1 Dec 2026:** The Foundry [visual workflow designer](https://learn.microsoft.com/azure/foundry/agents/concepts/workflow#migration-guide), which never left preview. *Move to:* Agent Framework, or your exported YAML in a hosted agent.
 - **23 Dec 2026:** The old Defender onboarding for Copilot Studio. *Move to:* [new blocking rules to create](/posts/copilot-studio-defender-real-time-protection/).
+- **31 Mar 2027:** [Foundry classic agents](https://learn.microsoft.com/azure/foundry-classic/agents/whats-new), the previous version of Agent Service. *Move to:* the new agents, with the [migration guide](https://learn.microsoft.com/azure/foundry/agents/how-to/migrate). Threads become conversations, and runs become responses.
 - **20 Apr 2027:** [Prompt flow](https://learn.microsoft.com/azure/foundry-classic/how-to/prompt-flow-migration-overview). *Move to:* Agent Framework.
+
+If you still have classic agents, start there: March is three months away.
 
 The workflow designer is the lesson of the year: **a preview can close before it ever reaches GA.** If you build on one, write down your exit first.
 
@@ -214,6 +224,7 @@ I looked for these four in the Copilot Studio entries of the Microsoft 365 roadm
 - **Reading "GA" too broadly.** A2A is GA in Copilot Studio, but it's still in preview for agents on the Microsoft Copilot harness. Check the status for *your* harness.
 - **Trusting a grade without an expected answer.** It tells you that the answer reads well.
 - **Leaving computer use open.** Turn on access control before the first run.
+- **Forgetting what Work IQ can write.** Check the workloads before you publish.
 - **Migrating because it's new.** Ask which test case the new harness fixes.
 - **Counting on a preview without an exit.** See the list above.
 
@@ -274,6 +285,8 @@ Une case vide veut dire que je n'ai rien retenu ce mois-là, pas qu'il n'y a eu 
 
 Foundry l'a [annoncé le 16 mars](https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/generally-available-evaluations-monitoring-and-tracing-in/ba-p/4502760), Copilot Studio [le 31 mars](https://techcommunity.microsoft.com/blog/copilot-studio-blog/agent-evaluation-in-microsoft-copilot-studio-is-now-generally-available/4507392). Avant, « on l'a testé » voulait souvent dire que quelqu'un avait posé dix questions dans une fenêtre de chat.
 
+Le même jour, le nouveau [Foundry Agent Service](https://devblogs.microsoft.com/foundry/foundry-agent-service-ga/) passe lui aussi en GA, désormais basé sur la Responses API. C'est le socle de presque toute la ligne Foundry : les prompt agents dès mars, les hosted agents à partir de juillet.
+
 Il y a quand même un piège. Dans Copilot Studio, tout nouveau jeu de test démarre avec la méthode [Answer quality](https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-overview). Elle regarde si la réponse est pertinente, complète, appuyée sur les sources, et si l'agent a bien essayé de répondre. **Mais elle ne vous demande jamais quelle était la bonne réponse.**
 
 Un agent peut donc avoir une bonne note avec un chiffre faux, tant que ce chiffre figure dans un document qu'il a retrouvé. La grille tarifaire de l'an dernier, c'est aussi une source.
@@ -318,6 +331,10 @@ Copilot Studio propose le Microsoft Copilot harness en preview depuis juin. En o
 
 Il est fait pour les tâches longues : plusieurs étapes, de gros fichiers, des résultats à vérifier au fur et à mesure. Pour des échanges courts et très nombreux, le standard harness reste le bon choix. Microsoft le dit d'ailleurs dans [son guide](https://learn.microsoft.com/microsoft-copilot-studio/guidance/choose-harness) : sur un problème simple, un harness plus puissant peut en faire trop, et vous payez plus de crédits et plus de latence pour le même résultat.
 
+*Point d'attention :* depuis octobre, [Work IQ](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq) est en GA et ajouté par défaut à tout nouvel agent sur le Copilot harness. Il donne accès aux mails Outlook, au calendrier, à Teams, SharePoint et OneDrive, et **l'écriture est activée par défaut**, dans la limite des permissions et des policies de votre organisation. Avant de publier, ne gardez que les workloads dont l'agent a besoin.
+
+En novembre, un troisième harness passe en GA : le [Customer Conversation harness](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/overview-customer-conversation), pensé pour le service client, à la voix comme par chat. Des sub-agents spécialisés traitent chacun leur sujet et peuvent passer la main à un humain. Si votre agent parle à vos clients, sur un site web ou au téléphone, commencez par celui-là.
+
 **Ma règle par défaut :** on ne migre pas un agent qui marche. Quand une tâche devient trop complexe pour lui, reconstruisez-le sur le nouveau harness et comparez les deux avec le même jeu de test. Dans Foundry, le harness se choisit à la création : il faudra créer un nouvel agent, pas simplement changer un paramètre.
 
 ## Novembre : des modèles open source sur des GPU dédiés, sans gérer l'infra
@@ -344,11 +361,15 @@ Pour donner un ordre de grandeur, un H100 coûte 7,91 $ de l'heure en déploieme
 
 On parle peu de ces dates dans les bilans de fin d'année, alors que ce sont elles qui cassent des projets.
 
+- **26 août 2026 :** fin de l'[Assistants API](https://learn.microsoft.com/azure/foundry/how-to/navigate-from-classic) d'Azure OpenAI et du package `azure-ai-inference`. *À la place :* [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/migrate) pour les agents, et le package `openai` pour appeler les modèles.
 - **15 octobre 2026 :** fin des [stored completions](https://learn.microsoft.com/azure/foundry-classic/openai/how-to/stored-completions-retirement) dans Foundry. *À la place :* Responses API et agent traces.
 - **23 octobre 2026 :** plus de nouvelle [connexion WhatsApp](https://learn.microsoft.com/microsoft-copilot-studio/publication-add-bot-to-whatsapp) via Azure Communication Services dans Copilot Studio. *À savoir :* les agents déjà connectés continuent de fonctionner.
 - **1er décembre 2026 :** fin du [visual workflow designer](https://learn.microsoft.com/azure/foundry/agents/concepts/workflow#migration-guide) de Foundry, qui n'est jamais sorti de preview. *À la place :* Agent Framework, ou votre YAML exporté dans un hosted agent.
 - **23 décembre 2026 :** fin de l'ancien onboarding Defender pour Copilot Studio. *À la place :* [de nouvelles règles de blocage, à créer vous-même](/posts/copilot-studio-defender-protection-temps-reel/).
+- **31 mars 2027 :** fin des [agents Foundry classic](https://learn.microsoft.com/azure/foundry-classic/agents/whats-new), la version précédente d'Agent Service. *À la place :* les nouveaux agents, avec le [guide de migration](https://learn.microsoft.com/azure/foundry/agents/how-to/migrate). Les threads deviennent des conversations, et les runs des responses.
 - **20 avril 2027 :** fin de [Prompt flow](https://learn.microsoft.com/azure/foundry-classic/how-to/prompt-flow-migration-overview). *À la place :* Agent Framework.
+
+S'il vous reste des agents classic, commencez par eux : mars, c'est dans trois mois.
 
 Pour moi, la leçon de l'année vient du workflow designer : **une preview peut disparaître sans jamais passer en GA.** Avant de construire dessus, écrivez votre plan de sortie.
 
@@ -426,6 +447,7 @@ J'ai cherché ces quatre sujets dans les entrées Copilot Studio de la roadmap M
 - **Croire qu'une GA vaut partout.** A2A est en GA dans Copilot Studio, mais encore en preview pour les agents qui tournent sur le Microsoft Copilot harness. Vérifiez le statut pour *votre* harness.
 - **Se contenter d'une bonne note sans réponse attendue.** Elle dit que la réponse est bien écrite, pas qu'elle est juste.
 - **Laisser computer use ouvert.** Activez l'access control avant la toute première exécution.
+- **Oublier que Work IQ peut écrire.** Vérifiez les workloads avant de publier.
 - **Migrer parce que c'est nouveau.** Demandez-vous d'abord quel cas de test le nouveau harness va corriger.
 - **Miser sur une preview sans plan de sortie.** Le workflow designer vient de le rappeler.
 
