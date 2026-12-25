@@ -9,19 +9,19 @@ description_fr: "2026 dans Copilot Studio et Microsoft Foundry, mois par mois : 
 mermaid: false
 image:
   path: /assets/img/posts/agents-2026-0-metro-en.png
-  alt: "2026 as a metro map: a Copilot Studio line and a Foundry line, one stop per month, meeting in March and October"
+  alt: "2026 as a metro map: a Copilot Studio line and a Foundry line, one milestone per month, meeting in March and October"
 image_fr:
   path: /assets/img/posts/agents-2026-0-metro-fr.png
-  alt: "2026 en plan de métro : une ligne Copilot Studio et une ligne Foundry, une station par mois, qui se croisent en mars et en octobre"
+  alt: "2026 en plan de métro : une ligne Copilot Studio et une ligne Foundry, un jalon par mois, qui se croisent en mars et en octobre"
 ---
 
 {% include post-lang-switch.html %}
 
 <div class="post-lang" lang="en" markdown="1">
 
-I reread a year of release notes for Copilot Studio and Microsoft Foundry and drew them as a metro map: two lines, one stop per month. It isn't a full list. I kept what changes a design decision.
+I reread a year of release notes for Copilot Studio and Microsoft Foundry and drew them as a metro map: two lines, one milestone per month. It isn't a full list. I kept what changes a design decision.
 
-The two lines meet twice. In March, agent evaluation became generally available (GA) on both. In October, the Microsoft Copilot harness, already in Copilot Studio, reached Foundry. This post walks through the stops that matter most, the ones that closed, and what 2026 didn't bring.
+The two lines meet twice. In March, agent evaluation became generally available (GA) on both. In October, the Microsoft Copilot harness, already in Copilot Studio, reached Foundry. This post walks through the milestones that matter most, what closed along the way, and what 2026 didn't bring.
 
 ## How it works today: two lines, one destination
 
@@ -56,7 +56,7 @@ First, the baseline, so everyone starts from the same place.
 
 An empty cell means I didn't pick anything, not that nothing shipped. Statuses are those at release, from the [Copilot Studio release notes](https://learn.microsoft.com/microsoft-copilot-studio/whats-new) and the [Foundry blog](https://devblogs.microsoft.com/foundry/category/whats-new/).
 
-## March: evaluation arrives, and it's my stop of the year
+## March: evaluation arrives, and it's my milestone of the year
 
 ![Copilot Studio test methods: answer quality needs no expected result; meaning, exact, keyword and tool use compare with your ground truth](/assets/img/posts/agents-2026-2-proof-en.png)
 
@@ -105,7 +105,7 @@ It suits long work: several steps, large files, results to check along the way. 
 
 **My default:** don't migrate an agent that works. Rebuild one on the new harness when the task has outgrown it, and compare both on the same test set. In Foundry you choose the harness when you create the agent, so plan a new agent, not a switch.
 
-## The stations that closed
+## What closed along the way
 
 ![What closed or will close: stored completions, WhatsApp through Azure Communication Services, Foundry visual workflows, old Defender onboarding, Prompt flow](/assets/img/posts/agents-2026-6-closed-en.png)
 
@@ -188,15 +188,15 @@ I ran this script locally on the sample above, not against a live agent. It's a 
 4. **Choose the harness by the shape of the work**, not by its release date.
 5. **Write twenty expected answers in January.** It's the part no release will do for you.
 
-*Which of these stops changed your year? Tell me on [LinkedIn](https://www.linkedin.com/in/aminata-marietou-gueye/).*
+*Which of these milestones changed your year? Tell me on [LinkedIn](https://www.linkedin.com/in/aminata-marietou-gueye/).*
 
 </div>
 
 <div class="post-lang" lang="fr" markdown="1">
 
-J'ai relu un an de release notes de Copilot Studio et de Microsoft Foundry, et je les ai dessinées comme un plan de métro : deux lignes, une station par mois. Ce n'est pas une liste complète. J'ai gardé ce qui change une décision de conception.
+J'ai relu un an de release notes de Copilot Studio et de Microsoft Foundry, et je les ai dessinées comme un plan de métro : deux lignes, un jalon par mois. Ce n'est pas une liste complète. J'ai gardé ce qui change une décision de conception.
 
-Les deux lignes se croisent deux fois. En mars, l'évaluation des agents passe en GA (disponibilité générale) sur les deux. En octobre, le Microsoft Copilot harness, déjà présent dans Copilot Studio, arrive dans Foundry. Cet article parcourt les stations qui comptent le plus, celles qui ont fermé, et ce que 2026 n'a pas apporté.
+Les deux lignes se croisent deux fois. En mars, l'évaluation des agents passe en GA (disponibilité générale) sur les deux. En octobre, le Microsoft Copilot harness, déjà présent dans Copilot Studio, arrive dans Foundry. Cet article parcourt les jalons qui comptent le plus, ce qui a fermé en chemin, et ce que 2026 n'a pas apporté.
 
 ## Comment ça fonctionne aujourd'hui : deux lignes, une seule destination
 
@@ -231,7 +231,7 @@ D'abord les bases, pour que tout le monde parte du même niveau.
 
 Une case vide signifie que je n'ai rien retenu, pas que rien n'est sorti. Les statuts sont ceux de la sortie, d'après les [release notes de Copilot Studio](https://learn.microsoft.com/microsoft-copilot-studio/whats-new) et le [blog Foundry](https://devblogs.microsoft.com/foundry/category/whats-new/).
 
-## Mars : l'évaluation arrive, et c'est ma station de l'année
+## Mars : l'évaluation arrive, et c'est mon jalon de l'année
 
 ![Méthodes de test de Copilot Studio : Answer quality se passe de résultat attendu ; Meaning, Exact, Keyword match et Tool use comparent avec votre ground truth](/assets/img/posts/agents-2026-2-proof-fr.png)
 
@@ -280,7 +280,7 @@ Il convient aux travaux longs : plusieurs étapes, de gros fichiers, des résult
 
 **Mon choix par défaut :** ne pas migrer un agent qui fonctionne. Reconstruisez-le sur le nouveau harness quand la tâche dépasse l'ancien, et comparez les deux sur le même jeu de test. Dans Foundry, le harness se choisit à la création de l'agent : prévoyez un nouvel agent, pas une bascule.
 
-## Les stations qui ont fermé
+## Ce qui a fermé en chemin
 
 ![Ce qui a fermé ou va fermer : stored completions, WhatsApp via Azure Communication Services, workflows visuels de Foundry, ancien onboarding Defender, Prompt flow](/assets/img/posts/agents-2026-6-closed-fr.png)
 
@@ -363,6 +363,6 @@ J'ai exécuté ce script en local sur l'exemple ci-dessus, pas sur un agent rée
 4. **Choisissez le harness selon la forme du travail**, pas selon sa date de sortie.
 5. **Écrivez vingt réponses attendues en janvier.** C'est la partie qu'aucune release ne fera pour vous.
 
-*Laquelle de ces stations a changé votre année ? Dites-le-moi sur [LinkedIn](https://www.linkedin.com/in/aminata-marietou-gueye/).*
+*Lequel de ces jalons a changé votre année ? Dites-le-moi sur [LinkedIn](https://www.linkedin.com/in/aminata-marietou-gueye/).*
 
 </div>
