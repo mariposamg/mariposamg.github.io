@@ -19,7 +19,7 @@ image_fr:
 
 <div class="post-lang" lang="en" markdown="1">
 
-Standalone Copilot in Power BI retires on 15 January. Your semantic models stay open to Copilot by default.
+On 15 January, standalone Copilot in Power BI retires and Microsoft Copilot replaces it. **What it changes:** more people can query your semantic models, even without a Fabric capacity, and that access is open by default.
 
 Today, a model owner can tick **Approved for Copilot** to say "this semantic model is ready". Microsoft is retiring that checkbox too, at a date still to be announced. The setting that remains works the other way round: **every model is open to Copilot for its readers until someone closes it.**
 
@@ -185,7 +185,7 @@ Checked on 29 December 2026.
 
 <div class="post-lang" lang="fr" markdown="1">
 
-Le Copilot autonome de Power BI (*standalone*) s'arrête le 15 janvier. Vos modèles sémantiques, eux, restent ouverts à Copilot par défaut.
+Le 15 janvier, le Copilot autonome de Power BI (*standalone*) s'arrête et Microsoft Copilot le remplace. **Ce que ça change :** plus de personnes peuvent interroger vos modèles sémantiques, même sans capacité Fabric, et cet accès est ouvert par défaut.
 
 Aujourd'hui, le owner d'un modèle sémantique peut cocher **Approved for Copilot** pour dire « ce modèle est prêt ». Microsoft va aussi supprimer cette case, à une date qui reste à annoncer. Et le réglage qui reste fonctionne à l'envers : **tous les modèles sont ouverts à Copilot pour leurs lecteurs, tant que personne ne les ferme.**
 
